@@ -1,0 +1,33 @@
+.section { padding: 20px 24px; color: #18254b; }
+.inner { max-width: 1216px; margin: 0 auto; }
+.inner h2 { font-size: 26px; font-weight: 750; margin: 0 0 12px; color: #000; }
+.pos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; }
+.product { position: relative; display: flex; align-items: flex-start; gap: 18px; padding: 12px 16px; background: #ffffffed; border-radius: 14px; min-width: 0; text-decoration: none; }
+a.product:hover { box-shadow: 0 0 0 2px #527d18; }
+a.product:focus-visible { outline: 3px solid #233672; outline-offset: 3px; }
+.image { width: 112px; height: 90px; object-fit: contain; flex-shrink: 0; }
+.details { min-width: 0; flex: 1; }
+.details h3 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35; }
+.productHeading { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: baseline; gap: 8px; }
+.model { margin-top: 5px; font-size: 14px; line-height: 1.35; font-weight: 600; }
+.details p { font-size: 13px; color: #526075; line-height: 1.45; margin: 4px 0; }
+.price { display: block; font-size: 21px; line-height: 1.2; white-space: nowrap; color: #18254b; }
+.link { display: block; font-size: 12px; margin-top: 3px; color: #526075; }
+a .link { color: #345910; text-decoration: underline; }
+.total { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #7e9c43; padding: 10px 8px 0; margin: 6px 0 0; font-size: 22px; font-weight: 700; }
+.tablets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.tablets .image { width: 80px; height: 132px; }
+.tablets .product { gap: 12px; }
+.note { font-size: 12px; line-height: 1.5; color: #18254b; margin: 8px 8px 0; font-weight: 400; }
+@media (max-width: 900px) { .pos { grid-template-columns: 1fr; }.tablets .product { flex-direction: column; align-items: flex-start; }.tablets .image { align-self: center; } }
+@media (max-width: 600px) { .section { padding: 28px 16px; }.tablets { grid-template-columns: 1fr; }.tablets .product { flex-direction: row; align-items: flex-start; }.image { width: 86px; }.inner h2 { font-size: 24px; }.total { font-size: 18px; }.product { padding: 12px; gap: 12px; } }
+
+
+.posPanel { background: #fff; border-radius: 14px; padding: 10px 16px; margin-bottom: 16px; }
+.pos .product { background: transparent; padding: 6px 8px; }
+
+
+.total strong { color: #18254b; }
+
+.tablets .price { font-size: 18px; }
+@media (max-width: 600px) { .price { font-size: 17px; }.tablets .price { font-size: 17px; }.productHeading h3 { font-size: 14px; } }

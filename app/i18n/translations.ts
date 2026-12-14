@@ -1,400 +1,544 @@
 export type Locale = "es" | "en" | "ko";
 
 export const translations = {
-  es: {
-    header: {
-      nav: ["Inicio", "Nosotros", "Soluciones", "Contacto"],
-      navHrefs: ["#inicio", "#nosotros", "#soluciones", "#contacto"],
-      cta: "Contáctanos",
-    },
-    hero: {
-      badge: "Monterrey, México",
-      headline1: "Automatización",
-      headline2: "inteligente",
-      headline3: "para negocios en México",
-      sub: "S.CoreTech ayuda a empresas y comercios a mejorar su operación con soluciones de Kiosk, POS, ERP, CRM y automatización conectada.",
-      cta1: "Conoce nuestras soluciones",
-      cta2: "Contáctanos",
-      stats: [
-        { value: "Kiosk & POS", label: "Autoservicio" },
-        { value: "ERP & CRM", label: "Gestión empresarial" },
-        { value: "Automatización", label: "Procesos operativos" },
-        { value: "Data & BI", label: "Inteligencia de negocio" },
+  "es": {
+    "header": {
+      "nav": [
+        "Nosotros",
+        "Soluciones",
+        "Referencias",
+        "Entérate",
+        "Contacto",
+        "Cómo llegar"
       ],
-    },
-    about: {
-      label: "Sobre Nosotros",
-      heading1: "Tecnología pensada",
-      heading2: "para México",
-      body1:
-        "S.CoreTech es una empresa enfocada en soluciones de automatización para el mercado mexicano. Diseñamos e integramos tecnología para mejorar la operación, reducir fricción en los procesos y ayudar a nuestros clientes a crecer con herramientas más simples, eficientes y escalables.",
-      body2:
-        "Entendemos el contexto operativo y comercial de México. No ofrecemos solo hardware o solo software, sino una solución conectada y pensada para los retos reales de cada negocio.",
-      pillars: ["Automatización", "Integración", "Eficiencia operativa", "Soluciones escalables"],
-    },
-    solutions: {
-      label: "Qué ofrecemos",
-      heading: "Nuestras Soluciones",
-      sub: "Tecnología integrada para resolver los retos reales de tu negocio.",
-      cards: [
-        {
-          title: "Kiosk & POS",
-          description:
-            "Soluciones para autoservicio y punto de venta que mejoran la experiencia del cliente y optimizan la operación del negocio.",
-          features: [
-            "Mejor experiencia para clientes",
-            "Mayor eficiencia en la operación",
-            "Reducción de tiempos de espera",
-          ],
-        },
-        {
-          title: "ERP & CRM",
-          description:
-            "Control total de tu operación, inventario y gestión comercial con información centralizada en tiempo real.",
-          features: [
-            "Información centralizada",
-            "Mejor seguimiento del negocio",
-            "Control de inventario",
-          ],
-        },
-        {
-          title: "Automatización Operativa",
-          description:
-            "Optimización de procesos e integración entre sistemas para eliminar errores manuales y ganar eficiencia.",
-          features: [
-            "Optimización de procesos",
-            "Integración entre sistemas",
-            "Reducción de errores manuales",
-          ],
-        },
-        {
-          title: "Data & Smart Infrastructure",
-          description:
-            "Uso estratégico de datos como base para nuevos servicios digitales y crecimiento escalable del negocio.",
-          features: [
-            "Uso estratégico de datos",
-            "Base para servicios digitales",
-            "Escalabilidad para el futuro",
-          ],
-        },
+      "navHrefs": [
+        "/about/",
+        "/solutions/",
+        "/references/",
+        "/insights/",
+        "/contact/",
+        "/directions/"
       ],
+      "cta": "Contáctanos"
     },
-    why: {
-      label: "Nuestra diferencia",
-      heading: "Por qué S.CoreTech",
-      sub: "Más que un proveedor de tecnología, somos un socio estratégico para el crecimiento de tu negocio.",
-      items: [
-        {
-          title: "Enfoque en México",
-          description:
-            "Entendemos el contexto operativo y comercial del mercado mexicano. Nuestras soluciones están diseñadas para los retos reales de empresas en México.",
-        },
-        {
-          title: "Soluciones integradas",
-          description:
-            "No ofrecemos solo hardware o solo software, sino una solución conectada que une cada parte de tu operación en un solo ecosistema.",
-        },
-        {
-          title: "Diseño simple y funcional",
-          description:
-            "Buscamos resolver problemas reales con tecnología clara y útil. Sin complicaciones innecesarias, enfocados en lo que realmente importa.",
-        },
-        {
-          title: "Visión de largo plazo",
-          description:
-            "Construimos una base tecnológica que puede crecer junto con el negocio del cliente. Tu crecimiento es nuestro objetivo.",
-        },
+    "hero": {
+      "badge": "Monterrey, México",
+      "headline1": "Automatización",
+      "headline2": "para impulsar",
+      "headline3": "tu negocio.",
+      "sub": "Somos una empresa de tecnología en México. Creamos soluciones de automatización y autoservicio para simplificar la operación y acompañar el crecimiento de tu negocio.",
+      "cta1": "Conoce nuestras soluciones",
+      "cta2": "Contáctanos"
+    },
+    "about": {
+      "label": "Quiénes somos",
+      "heading1": "Tecnología cercana.",
+      "heading2": "Soluciones para tu negocio.",
+      "body1": "S.CoreTech es una empresa de tecnología con base en Monterrey, México, enfocada en soluciones de automatización y autoservicio para empresas y comercios.",
+      "body2": "Partimos de las necesidades del mercado local para conectar tecnología y operación. Construimos relaciones de largo plazo con nuestros clientes y socios, con una visión de crecimiento hacia América Latina.",
+      "pillars": [
+        "Enfoque local",
+        "Automatización",
+        "Integración",
+        "Soluciones escalables"
+      ]
+    },
+    "solutions": {
+      "label": "Nuestros productos",
+      "heading": "Conoce nuestras soluciones",
+      "sub": "Explora nuestras cinco marcas y conversemos sobre las necesidades de tu operación.",
+      "cta": "Consultar",
+      "products": [
+        "KIWI"
       ],
+      "details": "Ver producto"
     },
-    contact: {
-      label: "Hablemos",
-      heading: "Contáctanos",
-      sub: "Si quieres conocer más sobre nuestras soluciones o explorar una oportunidad de colaboración, estaremos encantados de hablar contigo.",
-      emailLabel: "Email",
-      locationLabel: "Ubicación",
-      location: "Rio Missouri 555, Del Valle, 66220 San Pedro Garza García, N.L.",
-      whatsappLabel: "WhatsApp",
-      namePlaceholder: "Tu nombre",
-      emailPlaceholder: "tu@empresa.com",
-      messagePlaceholder: "Cuéntanos sobre tu proyecto o pregunta...",
-      nameLabel: "Nombre",
-      emailFieldLabel: "Email",
-      messageLabel: "Mensaje",
-      submit: "Enviar mensaje",
-      successTitle: "¡Mensaje enviado!",
-      successSub: "Nos pondremos en contacto contigo muy pronto.",
+    "contact": {
+      "label": "Hablemos",
+      "heading": "Contáctanos",
+      "sub": "Conversemos sobre la incorporación de nuestras soluciones o una alianza de negocio.",
+      "emailLabel": "Email",
+      "locationLabel": "Ubicación",
+      "location": "Rio Missouri 555, 4to Piso, Del Valle, 66220 San Pedro Garza García, N.L.",
+      "whatsappLabel": "WhatsApp",
+      "namePlaceholder": "Tu nombre",
+      "emailPlaceholder": "tu@empresa.com",
+      "messagePlaceholder": "Cuéntanos sobre tu proyecto o pregunta...",
+      "nameLabel": "Nombre",
+      "emailFieldLabel": "Email",
+      "messageLabel": "Mensaje",
+      "submit": "Enviar mensaje",
+      "successTitle": "Continúa en tu aplicación de correo",
+      "successSub": "Envía el mensaje desde tu aplicación de correo. Este formulario no lo envía automáticamente."
     },
-    footer: {
-      tagline: "Soluciones inteligentes para automatizar y optimizar tu negocio en México.",
-      navLabel: "Navegación",
-      contactLabel: "Contacto",
-      location: "Rio Missouri 555, Del Valle, 66220 San Pedro Garza García, N.L.",
-      copyright: "Todos los derechos reservados.",
+    "footer": {
+      "tagline": "Desde México, automatización y tecnología para el crecimiento de tu negocio.",
+      "navLabel": "Navegación",
+      "contactLabel": "Contacto",
+      "location": "Rio Missouri 555, 4to Piso, Del Valle, 66220 San Pedro Garza García, Nuevo León",
+      "copyright": "All rights reserved."
     },
+    "technology": {
+      "label": "Tecnología",
+      "heading": "Tecnología y capacidades",
+      "sub": "Combinamos el conocimiento del mercado mexicano con capacidad de desarrollo en Corea para adaptar nuestras soluciones a las necesidades locales.",
+      "items": [
+        {
+          "title": "Cloud",
+          "description": "Infraestructura en la nube como base para servicios conectados."
+        },
+        {
+          "title": "AI",
+          "description": "Inteligencia artificial aplicada a los retos de la operación."
+        },
+        {
+          "title": "IoT",
+          "description": "Conexión entre dispositivos, datos y sistemas."
+        },
+        {
+          "title": "Autoservicio y automatización",
+          "description": "Tecnología orientada a reducir tareas manuales y facilitar la operación autónoma."
+        },
+        {
+          "title": "Plataforma integrada",
+          "description": "Integración de hardware, software y procesos en una misma visión."
+        }
+      ]
+    },
+    "references": {
+      "label": "Referencias",
+      "heading": "Implementación y operación",
+      "sub": "Conoce nuestros proyectos de implementación y su alcance.",
+      "cta": "Hablemos de tu proyecto",
+      "scopeLabel": "Alcance del proyecto",
+      "gallery": {
+        "label": "Fotografías del proyecto",
+        "enlarge": "Ampliar fotografía",
+        "close": "Cerrar",
+        "previous": "Anterior",
+        "next": "Siguiente"
+      }
+    },
+    "outcomes": {
+      "label": "Lo que hacemos posible",
+      "heading": "De los retos diarios a una operación más simple.",
+      "sub": "Soluciones pensadas para las necesidades de tu negocio, desde la atención al cliente hasta la conexión entre sistemas.",
+      "items": [
+        {
+          "title": "Simplificar",
+          "description": "Automatizar tareas repetitivas y facilitar el trabajo del equipo."
+        },
+        {
+          "title": "Conectar",
+          "description": "Integrar dispositivos, software e información en la operación."
+        },
+        {
+          "title": "Mejorar la atención",
+          "description": "Facilitar interacciones más ágiles mediante el autoservicio."
+        },
+        {
+          "title": "Crecer",
+          "description": "Planear una base tecnológica que acompañe la evolución del negocio."
+        }
+      ]
+    },
+    "faq": {
+      "label": "Resolvemos tus dudas",
+      "heading": "Preguntas frecuentes",
+      "items": [
+        {
+          "question": "¿Dónde está S.CoreTech?",
+          "answer": "Nuestra sede está en Monterrey, México, y nuestro equipo de desarrollo trabaja en Seúl, Corea del Sur.\nS.CoreTech es una empresa de desarrollo de software que ofrece soluciones a empresas de todo México."
+        },
+        {
+          "question": "¿Puedo seguir usando mis equipos actuales?",
+          "answer": "S.CoreTech desarrolla software sin limitar el hardware que puedes utilizar.\nSin embargo, si tus equipos no cumplen los requisitos mínimos o están bloqueados por el proveedor anterior, será necesario adquirir otros equipos."
+        },
+        {
+          "question": "¿Se pueden integrar otros sistemas?",
+          "answer": "La integración de sistemas y la conexión con servicios externos son competencias clave de S.CoreTech.\nNuestras soluciones ofrecen API de integración; si el proveedor o la empresa del sistema que deseas conectar desarrolla la integración, puede conectarlo con nuestras soluciones.\nDurante la consulta revisamos tus sistemas actuales y los requisitos técnicos para confirmar la viabilidad."
+        },
+        {
+          "question": "¿Cómo puedo consultar sobre la implementación o una alianza?",
+          "answer": "Puedes enviarnos una consulta por correo desde el menú «Contacto» o llamar al número indicado en «Cómo llegar»."
+        }
+      ]
+    },
+    "productDetail": {
+      "all": "Todas las soluciones",
+      "pending": "Estamos preparando la información detallada de este producto. Contáctanos para consultar su alcance y las necesidades de tu proyecto.",
+      "inquiry": "Consultar sobre este producto",
+      "other": "Otras soluciones"
+    },
+    "homeContact": {
+      "heading": "Conversemos sobre tu próximo proyecto.",
+      "sub": "Cuéntanos qué quieres mejorar en tu operación."
+    },
+    "directions": {
+      "heading": "Visítanos en Monterrey",
+      "sub": "Consulta nuestra ubicación y abre el mapa para planear tu visita.",
+      "cta": "Abrir en Google Maps",
+      "mapTitle": "Ubicación de S.CoreTech"
+    }
   },
-
-  en: {
-    header: {
-      nav: ["Home", "About", "Solutions", "Contact"],
-      navHrefs: ["#inicio", "#nosotros", "#soluciones", "#contacto"],
-      cta: "Contact Us",
-    },
-    hero: {
-      badge: "Monterrey, Mexico",
-      headline1: "Intelligent",
-      headline2: "automation",
-      headline3: "for businesses in Mexico",
-      sub: "S.CoreTech helps companies and retailers improve their operations with Kiosk, POS, ERP, CRM and connected automation solutions.",
-      cta1: "Explore our solutions",
-      cta2: "Contact us",
-      stats: [
-        { value: "Kiosk & POS", label: "Self-service" },
-        { value: "ERP & CRM", label: "Business management" },
-        { value: "Automation", label: "Operational processes" },
-        { value: "Data & BI", label: "Business intelligence" },
+  "en": {
+    "header": {
+      "nav": [
+        "About",
+        "Solutions",
+        "References",
+        "Updates",
+        "Contact",
+        "Directions"
       ],
-    },
-    about: {
-      label: "About Us",
-      heading1: "Technology built",
-      heading2: "for Mexico",
-      body1:
-        "S.CoreTech is a company focused on automation solutions for the Mexican market. We design and integrate technology to improve operations, reduce process friction, and help our clients grow with simpler, more efficient and scalable tools.",
-      body2:
-        "We understand the operational and commercial context of Mexico. We don't offer just hardware or just software — we offer a connected solution designed for the real challenges of each business.",
-      pillars: ["Automation", "Integration", "Operational efficiency", "Scalable solutions"],
-    },
-    solutions: {
-      label: "What we offer",
-      heading: "Our Solutions",
-      sub: "Integrated technology to solve the real challenges of your business.",
-      cards: [
-        {
-          title: "Kiosk & POS",
-          description:
-            "Self-service and point-of-sale solutions that enhance customer experience and optimize business operations.",
-          features: [
-            "Better customer experience",
-            "Greater operational efficiency",
-            "Reduced waiting times",
-          ],
-        },
-        {
-          title: "ERP & CRM",
-          description:
-            "Full control of your operations, inventory and commercial management with centralized real-time information.",
-          features: [
-            "Centralized information",
-            "Better business tracking",
-            "Inventory control",
-          ],
-        },
-        {
-          title: "Operational Automation",
-          description:
-            "Process optimization and system integration to eliminate manual errors and gain efficiency.",
-          features: [
-            "Process optimization",
-            "System integration",
-            "Reduction of manual errors",
-          ],
-        },
-        {
-          title: "Data & Smart Infrastructure",
-          description:
-            "Strategic use of data as a foundation for new digital services and scalable business growth.",
-          features: [
-            "Strategic use of data",
-            "Foundation for digital services",
-            "Scalability for the future",
-          ],
-        },
+      "navHrefs": [
+        "/about/",
+        "/solutions/",
+        "/references/",
+        "/insights/",
+        "/contact/",
+        "/directions/"
       ],
+      "cta": "Contact Us"
     },
-    why: {
-      label: "Our difference",
-      heading: "Why S.CoreTech",
-      sub: "More than a technology provider, we are a strategic partner for your business growth.",
-      items: [
-        {
-          title: "Focus on Mexico",
-          description:
-            "We understand the operational and commercial context of the Mexican market. Our solutions are designed for the real challenges of businesses in Mexico.",
-        },
-        {
-          title: "Integrated solutions",
-          description:
-            "We don't offer just hardware or just software, but a connected solution that unites every part of your operation in a single ecosystem.",
-        },
-        {
-          title: "Simple and functional design",
-          description:
-            "We seek to solve real problems with clear and useful technology. No unnecessary complications, focused on what truly matters.",
-        },
-        {
-          title: "Long-term vision",
-          description:
-            "We build a technological foundation that can grow along with the client's business. Your growth is our goal.",
-        },
+    "hero": {
+      "badge": "Monterrey, Mexico",
+      "headline1": "Automation",
+      "headline2": "to grow",
+      "headline3": "your business.",
+      "sub": "We are a technology company based in Mexico. We create automation and self-service solutions to simplify operations and support your business growth.",
+      "cta1": "Explore our solutions",
+      "cta2": "Contact us"
+    },
+    "about": {
+      "label": "About us",
+      "heading1": "Technology close to you.",
+      "heading2": "Solutions for your business.",
+      "body1": "S.CoreTech is a technology company based in Monterrey, Mexico, focused on automation and self-service solutions for businesses and retailers.",
+      "body2": "We start with local market needs to connect technology and operations. We build lasting relationships with customers and partners, with a vision of growth across Latin America.",
+      "pillars": [
+        "Local focus",
+        "Automation",
+        "Integration",
+        "Scalable solutions"
+      ]
+    },
+    "solutions": {
+      "label": "Our products",
+      "heading": "Explore our solutions",
+      "sub": "Discover our five brands and talk with us about your operational needs.",
+      "cta": "Enquire",
+      "products": [
+        "KIWI"
       ],
+      "details": "View product"
     },
-    contact: {
-      label: "Let's talk",
-      heading: "Contact Us",
-      sub: "If you want to learn more about our solutions or explore a collaboration opportunity, we'd love to hear from you.",
-      emailLabel: "Email",
-      locationLabel: "Location",
-      location: "Rio Missouri 555, Del Valle, 66220 San Pedro Garza García, N.L.",
-      whatsappLabel: "WhatsApp",
-      namePlaceholder: "Your name",
-      emailPlaceholder: "you@company.com",
-      messagePlaceholder: "Tell us about your project or question...",
-      nameLabel: "Name",
-      emailFieldLabel: "Email",
-      messageLabel: "Message",
-      submit: "Send message",
-      successTitle: "Message sent!",
-      successSub: "We will get in touch with you very soon.",
+    "contact": {
+      "label": "Let's talk",
+      "heading": "Contact Us",
+      "sub": "Talk with us about adopting our solutions or exploring a business partnership.",
+      "emailLabel": "Email",
+      "locationLabel": "Location",
+      "location": "Rio Missouri 555, 4to Piso, Del Valle, 66220 San Pedro Garza García, N.L.",
+      "whatsappLabel": "WhatsApp",
+      "namePlaceholder": "Your name",
+      "emailPlaceholder": "you@company.com",
+      "messagePlaceholder": "Tell us about your project or question...",
+      "nameLabel": "Name",
+      "emailFieldLabel": "Email",
+      "messageLabel": "Message",
+      "submit": "Send message",
+      "successTitle": "Continue in your email app",
+      "successSub": "Send the message from your email app. This form does not send it automatically."
     },
-    footer: {
-      tagline: "Smart solutions to automate and optimize your business in Mexico.",
-      navLabel: "Navigation",
-      contactLabel: "Contact",
-      location: "Rio Missouri 555, Del Valle, 66220 San Pedro Garza García, N.L.",
-      copyright: "All rights reserved.",
+    "footer": {
+      "tagline": "Based in Mexico, bringing automation and technology to your business growth.",
+      "navLabel": "Navigation",
+      "contactLabel": "Contact",
+      "location": "Rio Missouri 555, 4to Piso, Del Valle, 66220 San Pedro Garza García, Nuevo León",
+      "copyright": "All rights reserved."
     },
+    "technology": {
+      "label": "Technology",
+      "heading": "Technology and expertise",
+      "sub": "We combine knowledge of the Mexican market with development capabilities in Korea to adapt our solutions to local needs.",
+      "items": [
+        {
+          "title": "Cloud",
+          "description": "Cloud infrastructure as a foundation for connected services."
+        },
+        {
+          "title": "AI",
+          "description": "Artificial intelligence applied to operational challenges."
+        },
+        {
+          "title": "IoT",
+          "description": "Connections between devices, data and systems."
+        },
+        {
+          "title": "Unattended automation",
+          "description": "Technology focused on reducing manual tasks and enabling autonomous operations."
+        },
+        {
+          "title": "Integrated platform",
+          "description": "Hardware, software and processes brought together through a shared approach."
+        }
+      ]
+    },
+    "references": {
+      "label": "References",
+      "heading": "Implementation and operations",
+      "sub": "Explore our implementation projects and the systems delivered.",
+      "cta": "Discuss your project",
+      "scopeLabel": "Project scope",
+      "gallery": {
+        "label": "Project photos",
+        "enlarge": "Enlarge photo",
+        "close": "Close",
+        "previous": "Previous",
+        "next": "Next"
+      }
+    },
+    "outcomes": {
+      "label": "What we enable",
+      "heading": "From daily challenges to simpler operations.",
+      "sub": "Solutions shaped around your business needs, from customer interactions to connecting systems.",
+      "items": [
+        {
+          "title": "Simplify",
+          "description": "Automate repetitive tasks and make everyday work easier."
+        },
+        {
+          "title": "Connect",
+          "description": "Bring devices, software and information into your operations."
+        },
+        {
+          "title": "Improve service",
+          "description": "Make customer interactions smoother through self-service."
+        },
+        {
+          "title": "Grow",
+          "description": "Plan a technology foundation that can evolve with your business."
+        }
+      ]
+    },
+    "faq": {
+      "label": "Your questions, answered",
+      "heading": "Frequently asked questions",
+      "items": [
+        {
+          "question": "Where is S.CoreTech based?",
+          "answer": "Our headquarters are in Monterrey, Mexico, and our development team works in Seoul, South Korea.\nS.CoreTech is a software development company providing solutions to businesses throughout Mexico."
+        },
+        {
+          "question": "Can I keep using my existing equipment?",
+          "answer": "S.CoreTech develops software without restricting your choice of hardware.\nHowever, you will need different equipment if your current devices do not meet the minimum requirements or are locked by your previous provider."
+        },
+        {
+          "question": "Can you integrate with other systems?",
+          "answer": "System integration and external connectivity are core capabilities of S.CoreTech.\nOur solutions provide integration APIs, allowing other systems to connect when their provider or company develops the integration.\nDuring consultation, we review your existing systems and technical requirements to confirm feasibility."
+        },
+        {
+          "question": "How can I ask about implementation or a business partnership?",
+          "answer": "You can email us through the “Contact” menu or call the phone number listed under “Directions”."
+        }
+      ]
+    },
+    "productDetail": {
+      "all": "All solutions",
+      "pending": "Detailed product information is being prepared. Contact us to discuss its scope and the needs of your project.",
+      "inquiry": "Enquire about this product",
+      "other": "Other solutions"
+    },
+    "homeContact": {
+      "heading": "Let’s discuss your next project.",
+      "sub": "Tell us what you want to improve in your operations."
+    },
+    "directions": {
+      "heading": "Visit us in Monterrey",
+      "sub": "Find our location and open the map to plan your visit.",
+      "cta": "Open in Google Maps",
+      "mapTitle": "S.CoreTech location"
+    }
   },
-
-  ko: {
-    header: {
-      nav: ["홈", "소개", "솔루션", "문의"],
-      navHrefs: ["#inicio", "#nosotros", "#soluciones", "#contacto"],
-      cta: "문의하기",
-    },
-    hero: {
-      badge: "멕시코 몬테레이",
-      headline1: "멕시코 비즈니스를 위한",
-      headline2: "스마트 자동화",
-      headline3: "솔루션",
-      sub: "S.CoreTech는 키오스크, POS, ERP, CRM 및 연결된 자동화 솔루션으로 기업과 상점의 운영 효율을 높여드립니다.",
-      cta1: "솔루션 알아보기",
-      cta2: "문의하기",
-      stats: [
-        { value: "Kiosk & POS", label: "셀프서비스" },
-        { value: "ERP & CRM", label: "기업 관리" },
-        { value: "자동화", label: "운영 프로세스" },
-        { value: "Data & BI", label: "비즈니스 인텔리전스" },
+  "ko": {
+    "header": {
+      "nav": [
+        "회사소개",
+        "솔루션",
+        "구축 사례",
+        "새소식",
+        "문의",
+        "오시는 길"
       ],
-    },
-    about: {
-      label: "회사 소개",
-      heading1: "멕시코 시장을 위한",
-      heading2: "기술 솔루션",
-      body1:
-        "S.CoreTech는 멕시코 시장에 특화된 자동화 솔루션 전문 기업입니다. 운영 효율을 높이고, 프로세스의 마찰을 줄이며, 더 단순하고 효율적이며 확장 가능한 도구로 고객의 성장을 지원합니다.",
-      body2:
-        "멕시코의 운영 및 상업적 맥락을 깊이 이해합니다. 단순한 하드웨어나 소프트웨어가 아닌, 각 비즈니스의 실제 과제를 위한 통합 솔루션을 제공합니다.",
-      pillars: ["자동화", "시스템 통합", "운영 효율화", "확장 가능한 솔루션"],
-    },
-    solutions: {
-      label: "제공 솔루션",
-      heading: "솔루션",
-      sub: "비즈니스의 실제 과제를 해결하는 통합 기술.",
-      cards: [
-        {
-          title: "키오스크 & POS",
-          description:
-            "고객 경험을 향상시키고 비즈니스 운영을 최적화하는 셀프서비스 및 포인트오브세일 솔루션.",
-          features: [
-            "향상된 고객 경험",
-            "운영 효율 극대화",
-            "대기 시간 단축",
-          ],
-        },
-        {
-          title: "ERP & CRM",
-          description:
-            "실시간으로 중앙화된 정보를 통한 운영, 재고 및 영업 관리의 완전한 통제.",
-          features: [
-            "정보 중앙화",
-            "비즈니스 추적 개선",
-            "재고 관리",
-          ],
-        },
-        {
-          title: "운영 자동화",
-          description:
-            "프로세스 최적화와 시스템 간 통합으로 수동 오류를 제거하고 효율성을 높입니다.",
-          features: [
-            "프로세스 최적화",
-            "시스템 간 통합",
-            "수동 오류 감소",
-          ],
-        },
-        {
-          title: "데이터 & 스마트 인프라",
-          description:
-            "새로운 디지털 서비스와 확장 가능한 비즈니스 성장을 위한 전략적 데이터 활용.",
-          features: [
-            "전략적 데이터 활용",
-            "디지털 서비스 기반 구축",
-            "미래를 위한 확장성",
-          ],
-        },
+      "navHrefs": [
+        "/about/",
+        "/solutions/",
+        "/references/",
+        "/insights/",
+        "/contact/",
+        "/directions/"
       ],
+      "cta": "문의하기"
     },
-    why: {
-      label: "차별화 포인트",
-      heading: "S.CoreTech를 선택하는 이유",
-      sub: "단순한 기술 공급자가 아닌, 비즈니스 성장을 위한 전략적 파트너입니다.",
-      items: [
-        {
-          title: "멕시코 시장 전문성",
-          description:
-            "멕시코 시장의 운영 및 상업적 맥락을 깊이 이해합니다. 솔루션은 멕시코 기업의 실제 과제를 위해 설계되었습니다.",
-        },
-        {
-          title: "통합 솔루션",
-          description:
-            "하드웨어만 또는 소프트웨어만이 아닌, 운영의 모든 부분을 하나의 생태계로 연결하는 통합 솔루션을 제공합니다.",
-        },
-        {
-          title: "단순하고 실용적인 설계",
-          description:
-            "명확하고 유용한 기술로 실제 문제를 해결합니다. 불필요한 복잡함 없이 진정으로 중요한 것에 집중합니다.",
-        },
-        {
-          title: "장기적 비전",
-          description:
-            "고객 비즈니스와 함께 성장할 수 있는 기술 기반을 구축합니다. 고객의 성장이 우리의 목표입니다.",
-        },
+    "hero": {
+      "badge": "멕시코 몬테레이",
+      "headline1": "비즈니스의 성장을 위한",
+      "headline2": "스마트 자동화",
+      "headline3": "솔루션",
+      "sub": "S.CoreTech는 멕시코에 기반을 둔 기술기업입니다. 현지 비즈니스에 맞춘 무인화·자동화 솔루션으로 운영을 간소화하고 성장을 함께합니다.",
+      "cta1": "솔루션 알아보기",
+      "cta2": "문의하기"
+    },
+    "about": {
+      "label": "회사소개",
+      "heading1": "가까이에서 이해하고,",
+      "heading2": "현장에 맞게 해결합니다.",
+      "body1": "S.CoreTech는 멕시코 몬테레이를 기반으로 기업과 상점을 위한 무인화·자동화 솔루션을 제공하는 기술기업입니다.",
+      "body2": "현지 시장의 요구에서 출발해 기술과 운영을 연결합니다. 고객 및 파트너와 장기적인 관계를 쌓으며, 멕시코에서 중남미로 함께 성장하는 것을 지향합니다.",
+      "pillars": [
+        "현지 시장 이해",
+        "무인화·자동화",
+        "시스템 통합",
+        "확장 가능한 솔루션"
+      ]
+    },
+    "solutions": {
+      "label": "제품 브랜드",
+      "heading": "비즈니스에 맞는 솔루션을 만나보세요",
+      "sub": "다섯 가지 제품 브랜드를 살펴보고, 현장의 운영 요구를 상담해 보세요.",
+      "cta": "도입 문의",
+      "products": [
+        "KIWI"
       ],
+      "details": "제품 알아보기"
     },
-    contact: {
-      label: "문의하기",
-      heading: "연락처",
-      sub: "솔루션에 대해 더 알고 싶거나 협력 기회를 탐색하고 싶다면 언제든지 연락해 주세요.",
-      emailLabel: "이메일",
-      locationLabel: "위치",
-      location: "Rio Missouri 555, Del Valle, 66220 San Pedro Garza García, N.L.",
-      whatsappLabel: "WhatsApp",
-      namePlaceholder: "이름",
-      emailPlaceholder: "이메일@회사.com",
-      messagePlaceholder: "프로젝트 또는 질문에 대해 알려주세요...",
-      nameLabel: "이름",
-      emailFieldLabel: "이메일",
-      messageLabel: "메시지",
-      submit: "메시지 보내기",
-      successTitle: "메시지가 전송되었습니다!",
-      successSub: "곧 연락드리겠습니다.",
+    "contact": {
+      "label": "문의하기",
+      "heading": "연락처",
+      "sub": "솔루션 도입 또는 사업 제휴에 대해 상담해 드립니다.",
+      "emailLabel": "이메일",
+      "locationLabel": "위치",
+      "location": "Rio Missouri 555, 4to Piso, Del Valle, 66220 San Pedro Garza García, N.L.",
+      "whatsappLabel": "WhatsApp",
+      "namePlaceholder": "이름",
+      "emailPlaceholder": "이메일@회사.com",
+      "messagePlaceholder": "프로젝트 또는 질문에 대해 알려주세요...",
+      "nameLabel": "이름",
+      "emailFieldLabel": "이메일",
+      "messageLabel": "메시지",
+      "submit": "메시지 보내기",
+      "successTitle": "메일 앱에서 전송을 완료해 주세요",
+      "successSub": "이 양식은 자동으로 메일을 전송하지 않습니다. 열린 메일 앱에서 내용을 확인한 뒤 전송해 주세요."
     },
-    footer: {
-      tagline: "멕시코 비즈니스를 위한 스마트 자동화 솔루션.",
-      navLabel: "메뉴",
-      contactLabel: "연락처",
-      location: "Rio Missouri 555, Del Valle, 66220 San Pedro Garza García, N.L.",
-      copyright: "모든 권리 보유.",
+    "footer": {
+      "tagline": "멕시코 현장에서, 비즈니스의 성장을 함께하는 자동화 기술.",
+      "navLabel": "메뉴",
+      "contactLabel": "연락처",
+      "location": "Rio Missouri 555, 4to Piso, Del Valle, 66220 San Pedro Garza García, Nuevo León",
+      "copyright": "All rights reserved."
     },
-  },
+    "technology": {
+      "label": "핵심 기술",
+      "heading": "현지 이해에 개발 역량을 더합니다",
+      "sub": "멕시코 시장에 대한 이해에 한국의 개발 역량을 더해, 현지 운영에 맞는 솔루션을 구현합니다.",
+      "items": [
+        {
+          "title": "Cloud",
+          "description": "연결된 서비스를 위한 클라우드 인프라."
+        },
+        {
+          "title": "AI",
+          "description": "운영 현장의 과제 해결을 위한 인공지능 활용."
+        },
+        {
+          "title": "IoT",
+          "description": "기기와 데이터, 시스템의 연결."
+        },
+        {
+          "title": "무인화·자동화",
+          "description": "수작업을 줄이고 자율 운영을 지원하는 기술."
+        },
+        {
+          "title": "통합 플랫폼",
+          "description": "하드웨어와 소프트웨어, 운영 프로세스의 통합."
+        }
+      ]
+    },
+    "references": {
+      "label": "구축 사례",
+      "heading": "구축에서 운영까지",
+      "sub": "실제 구축 프로젝트와 주요 적용 내용을 살펴보세요.",
+      "cta": "프로젝트 상담",
+      "scopeLabel": "주요 구축 내용",
+      "gallery": {
+        "label": "현장 참고사진",
+        "enlarge": "사진 크게 보기",
+        "close": "닫기",
+        "previous": "이전 사진",
+        "next": "다음 사진"
+      }
+    },
+    "outcomes": {
+      "label": "도입으로 기대하는 변화",
+      "heading": "일상의 운영 과제를, 더 단순하게.",
+      "sub": "고객 응대부터 시스템 연결까지, 비즈니스 현장에서 필요한 변화에 집중합니다.",
+      "items": [
+        {
+          "title": "운영 간소화",
+          "description": "반복 업무를 자동화하고 직원의 일상적인 업무를 돕습니다."
+        },
+        {
+          "title": "시스템 연결",
+          "description": "기기와 소프트웨어, 정보를 운영 흐름에 연결합니다."
+        },
+        {
+          "title": "고객 경험 개선",
+          "description": "셀프서비스를 통해 더 편리한 고객 응대를 지향합니다."
+        },
+        {
+          "title": "성장 준비",
+          "description": "비즈니스의 변화에 맞춰 확장할 수 있는 기술 기반을 설계합니다."
+        }
+      ]
+    },
+    "faq": {
+      "label": "자주 묻는 질문",
+      "heading": "자주 묻는 질문",
+      "items": [
+        {
+          "question": "S.CoreTech는 어디에 있나요?",
+          "answer": "본사는 멕시코 몬테레이에 기반을 두고 있으며, 개발 조직은 대한민국 서울에서 근무합니다.\nS.CoreTech는 소프트웨어 개발 기업으로, 멕시코 전역의 기업에 솔루션을 제공합니다."
+        },
+        {
+          "question": "기존에 사용하던 장비를 사용할 수 있나요?",
+          "answer": "S.CoreTech는 소프트웨어 개발 기업으로 하드웨어에 제약을 두고 있지 않습니다.\n다만, 보유 중인 장비의 사양이 너무 낮거나 기존 공급자가 장비에 잠금 설정을 해 놓은 경우에는 별도의 장비를 구입해야 합니다."
+        },
+        {
+          "question": "다른 시스템과 연동할 수 있나요?",
+          "answer": "시스템 통합 및 외부 연동은 S.CoreTech의 주요 기술 중 하나입니다.\n당사 솔루션은 외부 연동이 가능한 API를 제공하며, 연동을 원하는 솔루션의 공급사나 기업에서 연동 개발을 제공하면 당사 솔루션과 연동할 수 있습니다.\n상담 과정에서 현재 사용 중인 시스템과 기술 요구사항을 확인하고 연동 가능성을 검토합니다."
+        },
+        {
+          "question": "도입 문의나 사업 제휴는 어떻게 하나요?",
+          "answer": "「문의」 메뉴에서 이메일로 문의하거나, 「오시는 길」 메뉴에 안내된 전화번호로 연락하실 수 있습니다."
+        }
+      ]
+    },
+    "productDetail": {
+      "all": "전체 솔루션",
+      "pending": "제품의 상세 소개를 준비하고 있습니다. 제품의 적용 범위와 프로젝트 요구사항은 문의를 통해 상담해 주세요.",
+      "inquiry": "이 제품 도입 문의",
+      "other": "다른 솔루션"
+    },
+    "homeContact": {
+      "heading": "다음 프로젝트를 함께 이야기해 보세요.",
+      "sub": "개선하고 싶은 운영 과제를 알려주세요."
+    },
+    "directions": {
+      "heading": "오시는 길",
+      "sub": "사무실 위치를 확인하고 지도에서 방문 경로를 안내받으세요.",
+      "cta": "Google 지도에서 길찾기",
+      "mapTitle": "S.CoreTech 사무실 위치"
+    }
+  }
 } as const;
-

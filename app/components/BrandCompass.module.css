@@ -1,0 +1,28 @@
+.compass {
+  width: 144px;
+  max-width: 60vw;
+}
+
+.compass svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 30px rgba(14, 17, 22, .22));
+}
+
+.needle {
+  transform-origin: 100px 100px;
+  animation: swing 6s ease-in-out infinite;
+}
+
+@keyframes swing {
+  0%, 100% { transform: rotate(-38deg); }
+  50% { transform: rotate(-28deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .needle {
+    animation: none;
+    transform: rotate(-35deg);
+  }
+}

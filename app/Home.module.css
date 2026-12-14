@@ -1,0 +1,18 @@
+/* Keep long sections scrollable while aligning each section below the header. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  :global(html):has(.sections) {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 76px;
+  }
+
+  :global(html):has(.sections) :global(footer) {
+    scroll-snap-align: end;
+  }
+
+  .sections > section {
+    min-height: calc(100svh - 76px);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-margin-top: 0;
+  }
+}

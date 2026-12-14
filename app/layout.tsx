@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
+import { LanguageProvider } from "./i18n/LanguageContext";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import LinkTooltip from "./components/LinkTooltip";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -8,14 +12,14 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "S.CoreTech — Soluciones Inteligentes para tu Negocio",
+  title: "S.CoreTech — Automatización para tu negocio en México",
   description:
-    "S.CoreTech ayuda a empresas y comercios en México a mejorar su operación con soluciones de Kiosk, POS, ERP, CRM y automatización inteligente.",
-  keywords: "kiosk, POS, ERP, CRM, automatización, México, Monterrey, tecnología empresarial",
+    "Empresa de tecnología con base en Monterrey, México. Soluciones de automatización y autoservicio para simplificar la operación y acompañar el crecimiento de tu negocio.",
+  keywords: "KIWI, automatización, México, Monterrey, América Latina",
   openGraph: {
-    title: "S.CoreTech — Soluciones Inteligentes para tu Negocio",
+    title: "S.CoreTech — Automatización para tu negocio en México",
     description:
-      "Automatización inteligente y soluciones integradas para negocios en México.",
+      "Desde México, soluciones de automatización y autoservicio para empresas y comercios.",
     url: "https://escoretech.com.mx",
     siteName: "S.CoreTech",
     locale: "es_MX",
@@ -30,7 +34,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${geistSans.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <LanguageProvider>
+          <Header />
+          <main className="flex-1 pt-[76px]">{children}</main>
+          <Footer />
+          <LinkTooltip />
+        </LanguageProvider>
+      </body>
     </html>
   );
 }

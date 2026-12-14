@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Private Insights content, uploads and credentials
+/.data/
+
+# Local orchestration state
+/.omx/

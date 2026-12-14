@@ -9,10 +9,28 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
   font-family: var(--font-geist-sans), "Inter", system-ui, -apple-system, sans-serif;
   color: #2a2a3e;
+}
+
+section[id], article[id] {
+  scroll-margin-top: 76px;
+}
+
+:focus-visible {
+  outline: 3px solid #4A6FA5;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+html[lang="ko"] {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }

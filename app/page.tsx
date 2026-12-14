@@ -1,24 +1,12 @@
-import { LanguageProvider } from "./i18n/LanguageContext";
-import Header from "./components/Header";
+import LatestInsights from "./components/insights/LatestInsights";
+import styles from "./Home.module.css";
 import Hero from "./components/Hero";
 import About from "./components/About";
-import Solutions from "./components/Solutions";
-import WhySCoreTech from "./components/WhySCoreTech";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
+import Philosophy from "./components/Philosophy";
+import BrandStory from "./components/BrandStory";
 
 export default function Home() {
-  return (
-    <LanguageProvider>
-      <Header />
-      <main>
-        <Hero />
-        <About />
-        <Solutions />
-        <WhySCoreTech />
-        <Contact />
-      </main>
-      <Footer />
-    </LanguageProvider>
-  );
+  return <div className={`home-sections ${styles.sections}`}><Hero /><About /><Philosophy /><BrandStory /><LatestInsights /></div>;
 }
+
+export const dynamic = "force-dynamic";

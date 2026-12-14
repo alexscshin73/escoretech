@@ -2,30 +2,38 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import NavSubmenu from "./NavSubmenu";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
-import type { Locale } from "../i18n/translations";
+import { translations, type Locale } from "../i18n/translations";
+
+const locales: Locale[] = ["es", "ko", "en"];
 
 const localeLabels: Record<Locale, string> = {
-  es: "ES",
-  en: "EN",
-  ko: "한",
+  es: "Español (México)",
+  ko: "한국어",
+  en: "English (United States)",
 };
 
-// Fixed widths locked to Spanish (longest language) per slot:
-// "Inicio" | "Nosotros" | "Soluciones" | "Contacto"
-const NAV_WIDTHS = ["w-[52px]", "w-[76px]", "w-[88px]", "w-[74px]"];
+const localeFlags: Record<Locale, string> = {
+  es: "/flags/mx.png",
+  ko: "/flags/kr.png",
+  en: "/flags/us.png",
+};
 
 export default function Header() {
   const { t, locale, setLocale } = useLanguage();
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[76px]">
           {/* Logo — h-14 × 1.2 ≈ 68px */}
-          <a href="#inicio" className="flex items-center shrink-0">
+          <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center shrink-0">
             <Image
               src="/logos/logo-full.png"
               alt="S.CoreTech"
@@ -34,64 +42,86 @@ export default function Header() {
               className="h-[68px] w-auto"
               priority
             />
-          </a>
+          </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-6">
-            {t.header.nav.map((label, i) => (
-              <a
+          <nav className="hidden min-[1400px]:flex items-center">
+            {t.header.nav.map((label, i) => (i === 0 || i === 3) ? <NavSubmenu key={i} section={i === 0 ? "about" : "insights"} /> : (
+              <Link
                 key={i}
-                href={t.header.navHrefs[i]}
-                className={`inline-flex justify-center text-sm font-medium text-gray-600 hover:text-[#4A6FA5] transition-colors ${NAV_WIDTHS[i]}`}
+                href={i === 3 ? `/insights/${locale}/` : t.header.navHrefs[i]}
+                aria-current={pathname.startsWith(t.header.navHrefs[i].slice(0, -1)) ? "page" : undefined}
+                className={`inline-grid shrink-0 justify-items-center whitespace-nowrap px-3 text-lg leading-7 font-semibold text-gray-900 aria-[current=page]:text-[#4a6fa5] aria-[current=page]:font-bold ${i > 0 ? "border-l border-gray-300" : ""}`}
               >
-                {label}
-              </a>
+                {/* All translations share a cell so the longest sets its width. */}
+                {locales.map((language) => (
+                  <span key={language} lang={language} aria-hidden="true" className="invisible col-start-1 row-start-1 font-bold">
+                    {translations[language].header.nav[i]}
+                  </span>
+                ))}
+                <span lang={locale} className="col-start-1 row-start-1">{label}</span>
+              </Link>
             ))}
 
             {/* Language switcher */}
-            <div className="flex items-center gap-1 border border-gray-200 rounded-full px-1 py-1">
-              {(["es", "en", "ko"] as Locale[]).map((l) => (
+            <div className="ml-5 flex items-center gap-1 p-1">
+              {(["es", "ko", "en"] as Locale[]).map((l) => (
                 <button
                   key={l}
                   onClick={() => setLocale(l)}
-                  className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-colors ${
+                  aria-pressed={locale === l}
+                  aria-label={localeLabels[l]}
+                  title={localeLabels[l]}
+                  className={`flex h-10 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
                     locale === l
-                      ? "bg-[#4A6FA5] text-white"
-                      : "text-gray-500 hover:text-[#4A6FA5]"
+                      ? "bg-[#4a6fa5]/10 ring-1 ring-inset ring-[#4a6fa5]"
+                      : "hover:bg-gray-100"
                   }`}
                 >
-                  {localeLabels[l]}
+                  <Image
+                    src={localeFlags[l]}
+                    alt=""
+                    width={28}
+                    height={20}
+                    className="h-5 w-7 rounded-[5px] object-cover ring-1 ring-black/10"
+                  />
                 </button>
               ))}
             </div>
 
-            <a
-              href="#contacto"
-              className="inline-flex items-center justify-center w-[130px] py-2 rounded-full bg-[#C0556A] text-white text-sm font-semibold hover:bg-[#A8445A] transition-colors whitespace-nowrap"
-            >
-              {t.header.cta}
-            </a>
+
           </nav>
 
           {/* Mobile right side */}
-          <div className="md:hidden flex items-center gap-2">
-            <div className="flex items-center gap-0.5 border border-gray-200 rounded-full px-1 py-1">
-              {(["es", "en", "ko"] as Locale[]).map((l) => (
+          <div className="min-[1400px]:hidden flex items-center gap-2">
+            <div className="flex items-center gap-0.5 p-1">
+              {(["es", "ko", "en"] as Locale[]).map((l) => (
                 <button
                   key={l}
                   onClick={() => setLocale(l)}
-                  className={`px-2 py-0.5 rounded-full text-xs font-semibold transition-colors ${
-                    locale === l ? "bg-[#4A6FA5] text-white" : "text-gray-500"
+                  aria-pressed={locale === l}
+                  aria-label={localeLabels[l]}
+                  title={localeLabels[l]}
+                  className={`flex h-10 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                    locale === l ? "bg-[#4a6fa5]/10 ring-1 ring-inset ring-[#4a6fa5]" : "hover:bg-gray-100"
                   }`}
                 >
-                  {localeLabels[l]}
+                  <Image
+                    src={localeFlags[l]}
+                    alt=""
+                    width={28}
+                    height={20}
+                    className="h-5 w-7 rounded-[5px] object-cover ring-1 ring-black/10"
+                  />
                 </button>
               ))}
             </div>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="p-2 rounded-lg text-gray-600 hover:text-[#4A6FA5] hover:bg-gray-100"
-              aria-label="Toggle menu"
+              className="p-2 rounded-lg text-gray-700 hover:text-[#4a6fa5] hover:bg-gray-100"
+              aria-label={t.header.nav.join(", ")}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
             >
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -101,24 +131,19 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-4 space-y-1">
-          {t.header.nav.map((label, i) => (
-            <a
+        <div id="mobile-navigation" className="min-[1400px]:hidden bg-white border-t border-gray-200 px-4 pt-3 pb-4 space-y-1 max-h-[calc(100dvh-76px)] overflow-y-auto">
+          {t.header.nav.map((label, i) => (i === 0 || i === 3) ? <NavSubmenu key={i} section={i === 0 ? "about" : "insights"} mobile onNavigate={() => setMobileOpen(false)} /> : (
+            <Link
               key={i}
-              href={t.header.navHrefs[i]}
+              href={i === 3 ? `/insights/${locale}/` : t.header.navHrefs[i]}
+                aria-current={pathname.startsWith(t.header.navHrefs[i].slice(0, -1)) ? "page" : undefined}
               onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 rounded-lg text-gray-700 font-medium hover:bg-gray-50 hover:text-[#4A6FA5]"
+              className={`block px-3 py-3 text-xl font-semibold text-gray-900 aria-[current=page]:text-[#4a6fa5] aria-[current=page]:font-bold ${i > 0 ? "border-t border-gray-200" : ""}`}
             >
               {label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#contacto"
-            onClick={() => setMobileOpen(false)}
-            className="block mt-2 px-4 py-2.5 rounded-full bg-[#C0556A] text-white text-center font-semibold hover:bg-[#A8445A]"
-          >
-            {t.header.cta}
-          </a>
+
         </div>
       )}
     </header>

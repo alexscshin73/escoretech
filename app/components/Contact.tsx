@@ -1,160 +1,133 @@
 "use client";
 
+import styles from "./Contact.module.css";
 import { useState } from "react";
-import { Mail, MapPin, Send, MessageCircle } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
-import MapModal from "./MapModal";
 
-export default function Contact() {
-  const { t } = useLanguage();
+const inquiryCopy = {
+  ko: {
+    sending: "전송 중…", sent: "담당자에게 문의를 발송하고, 고객님께 확인 이메일을 보냈습니다.", failed: "메일 발송을 완료하지 못했습니다. 입력 내용은 유지됩니다. 잠시 후 다시 시도하거나 위 이메일 주소로 문의해주세요.", limited: "잠시 후 다시 시도해주세요. 반복 전송이 제한되었습니다.",
+    receiptFailed: "담당자에게 문의는 발송되었습니다. 고객 확인 이메일은 보내지 못했습니다. 문의를 다시 제출하실 필요는 없습니다.",
+    title: "문의", sales: "도입 문의", support: "A/S 문의",
+    salesName: "성함/회사명", supportName: "가입 업체명", email: "보내는 분 이메일",
+    salesMessage: "궁금하신 내용을 자유롭게 적어주세요.",
+    supportMessage: "장애 또는 문의하실 내용을 적어주세요.",
+    tracker: "(이슈 트래커를 먼저 확인해주세요.)",
+    reply: "회신을 원할 경우 연락처를 정확하게 입력해주세요.",
+    notice: "ESCORETECH는 문의 접수 및 답변을 위해 이름, 이메일과 문의 내용을 처리합니다.",
+    privacy: "개인정보처리방침", newTab: "새 탭에서 열림",
+  },
+  es: {
+    sending: "Enviando…", sent: "Enviamos tu consulta al equipo y una confirmación a tu correo.", failed: "No pudimos completar el envío. Tu mensaje se conserva. Inténtalo más tarde o escríbenos al correo indicado arriba.", limited: "Espera un momento antes de volver a enviar.",
+    receiptFailed: "Tu consulta fue enviada al equipo, pero no pudimos enviar la confirmación. No necesitas reenviar la consulta.",
+    title: "Contacto", sales: "Consulta comercial", support: "Soporte técnico",
+    salesName: "Nombre / Empresa", supportName: "Empresa registrada", email: "Tu correo electrónico",
+    salesMessage: "Cuéntanos qué te gustaría saber.",
+    supportMessage: "Describe el problema o tu consulta.",
+    tracker: "(Consulta primero el seguimiento de incidencias.)",
+    reply: "Si deseas una respuesta, verifica que tus datos de contacto sean correctos.",
+    notice: "ESCORETECH trata su nombre, correo electrónico y mensaje para recibir y responder a su consulta.",
+    privacy: "Aviso de Privacidad", newTab: "Se abre en una pestaña nueva",
+  },
+  en: {
+    sending: "Sending…", sent: "Your inquiry was sent to our team, and a confirmation was sent to your email.", failed: "We could not complete delivery. Your message is preserved. Try again later or use the email address above.", limited: "Please wait before sending another inquiry.",
+    receiptFailed: "Your inquiry was sent to our team, but the confirmation email could not be sent. You do not need to submit again.",
+    title: "Contact", sales: "Sales inquiry", support: "Technical support",
+    salesName: "Name / Company", supportName: "Registered company name", email: "Your email address",
+    salesMessage: "Let us know what you would like to know.",
+    supportMessage: "Describe the issue or your question.",
+    tracker: "(Please check the issue tracker first.)",
+    reply: "For a reply, please provide accurate contact details.",
+    notice: "ESCORETECH processes your name, email address and message to receive and respond to your inquiry.",
+    privacy: "Privacy Policy", newTab: "Opens in a new tab",
+  },
+};
+
+function InquiryForm({ kind }: { kind: "sales" | "support" }) {
+  const { t, locale } = useLanguage();
+  const copy = inquiryCopy[locale];
   const c = t.contact;
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
-  const [mapOpen, setMapOpen] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "limited" | "receiptFailed">("idle");
+  const recipient = kind === "sales" ? "sales@escoretech.com.mx" : "cs@escoretech.com.mx";
+  const title = copy[kind];
+  const namePlaceholder = kind === "sales" ? copy.salesName : copy.supportName;
+  const messageHint = kind === "sales" ? copy.salesMessage : `${copy.supportMessage}\n${copy.tracker}`;
+  const fieldClass = "w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#4A6FA5]/30 focus:border-[#4A6FA5] text-gray-900";
 
-  const handleSubmit = (e: React.FormEvent) => {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const subject = encodeURIComponent(`S.CoreTech — ${form.name}`);
-    const body = encodeURIComponent(
-      `${c.nameLabel}: ${form.name}\n${c.emailFieldLabel}: ${form.email}\n\n${c.messageLabel}:\n${form.message}`
-    );
-    window.location.href = `mailto:sales@escoretech.com.mx,cs@escoretech.com.mx?subject=${subject}&body=${body}`;
-    setSent(true);
-  };
+    if (status === "sending") return;
+    const website = new FormData(e.currentTarget).get("website") || "";
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/contact/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind, ...form, website, locale }),
+      });
+      const result = await response.json();
+      if (!response.ok || result.sent !== true) {
+        setStatus(response.status === 429 ? "limited" : "error");
+        return;
+      }
+      setStatus(result.confirmationSent === false ? "receiptFailed" : "sent");
+      setForm({ name: "", email: "", message: "" });
+    } catch { setStatus("error"); }
+  }
 
   return (
-    <>
-      {mapOpen && <MapModal onClose={() => setMapOpen(false)} />}
-
-      <section id="contacto" className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <span className="inline-block text-[#C0556A] text-sm font-semibold uppercase tracking-widest mb-4">
-              {c.label}
-            </span>
-            <h2 className="text-4xl sm:text-5xl font-bold text-[#4A6FA5]">{c.heading}</h2>
-            <p className="mt-4 text-gray-600 text-lg max-w-2xl mx-auto">{c.sub}</p>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <div className="space-y-6">
-              <div className="flex items-start gap-4 p-6 rounded-2xl bg-gray-50 border border-gray-100">
-                <div className="w-11 h-11 rounded-xl bg-[#4A6FA5]/10 flex items-center justify-center shrink-0">
-                  <Mail size={20} className="text-[#4A6FA5]" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">
-                    {c.emailLabel}
-                  </p>
-                  <a
-                    href="mailto:sales@escoretech.com.mx"
-                    className="block text-gray-900 font-medium hover:text-[#C0556A] transition-colors"
-                  >
-                    sales@escoretech.com.mx
-                  </a>
-                  <a
-                    href="mailto:cs@escoretech.com.mx"
-                    className="block text-gray-900 font-medium hover:text-[#C0556A] transition-colors"
-                  >
-                    cs@escoretech.com.mx
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 p-6 rounded-2xl bg-gray-50 border border-gray-100">
-                <div className="w-11 h-11 rounded-xl bg-[#4A6FA5]/10 flex items-center justify-center shrink-0">
-                  <MapPin size={20} className="text-[#4A6FA5]" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">
-                    {c.locationLabel}
-                  </p>
-                  <button
-                    onClick={() => setMapOpen(true)}
-                    className="text-gray-900 font-medium hover:text-[#4A6FA5] transition-colors text-left underline-offset-2 hover:underline cursor-pointer"
-                  >
-                    {c.location}
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 p-6 rounded-2xl bg-gray-50 border border-gray-100">
-                <div className="w-11 h-11 rounded-xl bg-[#25D366]/20 flex items-center justify-center shrink-0">
-                  <MessageCircle size={20} className="text-[#25D366]" />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">
-                    {c.whatsappLabel}
-                  </p>
-                  <a
-                    href="https://wa.me/528118285399"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-900 font-medium hover:text-[#25D366] transition-colors"
-                  >
-                    +52-81-1828-5399
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
-              {sent ? (
-                <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <div className="w-16 h-16 rounded-full bg-green-50 flex items-center justify-center mb-4">
-                    <Send size={28} className="text-green-500" />
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{c.successTitle}</h3>
-                  <p className="text-gray-500">{c.successSub}</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">{c.nameLabel}</label>
-                    <input
-                      type="text"
-                      required
-                      value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      placeholder={c.namePlaceholder}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#4A6FA5]/30 focus:border-[#4A6FA5] transition text-gray-900"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">{c.emailFieldLabel}</label>
-                    <input
-                      type="email"
-                      required
-                      value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      placeholder={c.emailPlaceholder}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#4A6FA5]/30 focus:border-[#4A6FA5] transition text-gray-900"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">{c.messageLabel}</label>
-                    <textarea
-                      required
-                      rows={5}
-                      value={form.message}
-                      onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder={c.messagePlaceholder}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#4A6FA5]/30 focus:border-[#4A6FA5] transition resize-none text-gray-900"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#C0556A] text-white font-semibold hover:bg-[#A8445A] transition-colors"
-                  >
-                    <Send size={18} />
-                    {c.submit}
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
+    <section id={`contact-${kind}`} aria-labelledby={`${kind}-title`} className={styles.panel}>
+    <article className={styles.card}>
+      <h2 id={`${kind}-title`} className="text-2xl sm:text-3xl font-bold text-[#233672]">{title}</h2>
+      <a href={`mailto:${recipient}`} className="mt-2 mb-5 inline-flex items-center gap-2 text-[#4A6FA5] hover:text-[#C0556A] break-all">
+        <Mail size={18} className="shrink-0" />{recipient}
+      </a>
+      <form onSubmit={handleSubmit} className={styles.form}>
+        <div hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+        <div className={styles.fields}>
+        <div>
+          <label htmlFor={`${kind}-name`} className="block text-sm font-medium text-gray-700 mb-2">{c.nameLabel}</label>
+          <input id={`${kind}-name`} name="name" maxLength={120} autoComplete={kind === "sales" ? "name" : "organization"} required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={namePlaceholder} className={fieldClass} />
         </div>
-      </section>
-    </>
+        <div>
+          <label htmlFor={`${kind}-email`} className="block text-sm font-medium text-gray-700 mb-2">{c.emailFieldLabel}</label>
+          <input id={`${kind}-email`} name="email" maxLength={254} autoComplete="email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder={copy.email} className={fieldClass} />
+        </div>
+        </div>
+        <div>
+          <label htmlFor={`${kind}-message`} className="block text-sm font-medium text-gray-700 mb-2">{c.messageLabel}</label>
+          <textarea id={`${kind}-message`} name="message" maxLength={5000} required rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={messageHint} aria-describedby={`${kind}-reply`} className={`${fieldClass} ${styles.message} resize-y`} />
+          <p id={`${kind}-reply`} className="mt-2 text-sm text-gray-600">{copy.reply}</p>
+        </div>
+        <button type="submit" disabled={status === "sending"} className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#C0556A] text-white font-semibold hover:bg-[#A8445A] transition-colors disabled:opacity-60 disabled:cursor-wait">
+          <Send size={18} />{status === "sending" ? copy.sending : c.submit}
+        </button>
+        {status === "receiptFailed" && <p role="status" className="text-sm text-[#233672]">{copy.receiptFailed}</p>}
+        {status === "sent" && <p role="status" className="text-sm font-semibold text-[#233672]">{copy.sent}</p>}
+        {(status === "error" || status === "limited") && <p role="alert" className="text-sm text-red-700">{status === "limited" ? copy.limited : copy.failed}</p>}
+      </form>
+      <div className={styles.privacy}>
+        <p>{copy.notice}</p>
+        <a href="/privacy/" target="_blank" rel="noopener noreferrer" className="font-medium text-[#4A6FA5] underline underline-offset-4 hover:text-[#233672]">
+          {copy.privacy}<span className="sr-only"> ({copy.newTab})</span>
+        </a>
+      </div>
+    </article>
+    </section>
+  );
+}
+
+export default function Contact({ standalone = false }: { standalone?: boolean }) {
+  const { locale } = useLanguage();
+  const copy = inquiryCopy[locale];
+  const Heading = standalone ? "h1" : "h2";
+  return (
+    <div id="contacto" className={styles.pages}>
+      <Heading className="sr-only">{copy.title}</Heading>
+      <InquiryForm kind="sales" />
+      <InquiryForm kind="support" />
+    </div>
   );
 }

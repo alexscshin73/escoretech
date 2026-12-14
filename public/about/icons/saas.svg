@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <g stroke="#2DC5C9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 135 58 147v18m66-30 18 12v18m-42-15v24"/>
+    <circle cx="100" cy="126" r="10"/>
+  </g>
+  <g stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m77 116-3 12-6 5 8 13 9-3 8 5 1 10h13l2-10 8-5 9 3 8-13-7-5-2-12"/>
+    <circle cx="58" cy="170" r="9"/><circle cx="142" cy="170" r="9"/><circle cx="100" cy="183" r="9"/>
+    <path d="M42 116a23 23 0 0 1-2-46 46 46 0 0 1 83-27 34 34 0 0 1 43 28 23 23 0 0 1-6 45Z"/>
+  </g>
+  <text x="100" y="96" text-anchor="middle" fill="#233672" font-family="Arial, sans-serif" font-size="41" font-weight="900">SaaS</text>
+</svg>

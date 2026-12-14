@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <text x="100" y="29" stroke="none" fill="#111" font-family="Arial, sans-serif" font-size="23" font-weight="900" text-anchor="middle" letter-spacing="-1.5">RESTAURANT</text>
+  <path d="M26 91v96h148V91M17 187h166M30 45h140l15 34H15Z M15 79a17 17 0 0 0 34 0 17 17 0 0 0 34 0 17 17 0 0 0 34 0 17 17 0 0 0 34 0 17 17 0 0 0 34 0M49 79l9-34m25 34 3-34m31 34-3-34m37 34-9-34"/>
+  <path d="M48 115v51h53v-51H81m-20 0h3M60 145l19-19m-5 38 27-28m31 51v-53a18 18 0 0 1 36 0v53m-36-53h36m-7 26h7"/>
+</svg>
