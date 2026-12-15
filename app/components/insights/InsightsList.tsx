@@ -21,7 +21,6 @@ export default function InsightsList({ posts, locale, initialCategory = 'all' }:
   const writeLabel = { ko: '글쓰기', es: 'Escribir', en: 'Write a post' }[locale];
   const filtered = posts.filter(post => category === 'all' || post.category === category);
   return <section className={styles.page} lang={locale}>
-    <header className={styles.header}><h1 className={styles.title}>{t.title}</h1><p className={styles.intro}>{t.intro}</p></header>
     <div className={styles.listToolbar}>
       <label className={styles.categorySelect}>{t.title}<select aria-label={t.all + ' · ' + t.title} value={category} onChange={event => { const item = event.target.value as Category | 'all'; setCategory(item); setLimit(9); router.replace(`/insights/${locale}/${item === 'all' ? '' : `?category=${item}`}`, {scroll:false}); }}>{(['all',...categories] as const).map(item => <option key={item} value={item}>{item === 'all' ? t.all : t.categories[item]}</option>)}</select></label>
       {authenticated && <Link className={styles.writeLink} href="/admin/?write=1">{writeLabel}</Link>}

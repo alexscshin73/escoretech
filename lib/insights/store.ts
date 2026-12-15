@@ -60,7 +60,8 @@ export async function readDatabase(): Promise<Database> {
   catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; await transaction(() => {}); return readDatabase(); }
 }
 export const listAllPublished = async () => orderPosts((await readDatabase()).posts.filter(isPublished));
-export const listPublished = async (locale: Locale) => orderPosts((await readDatabase()).posts.filter(p => isPublished(p) && p.translations[locale]).map(p => ({ ...p, translations: { [locale]: p.translations[locale] } })));
+export const resolvePublishedTranslation = (post: Post, locale: Locale) => post.translations[locale] || (post.category === 'product-info' ? post.translations.ko : undefined);
+export const listPublished = async (locale: Locale) => orderPosts((await readDatabase()).posts.filter(p => isPublished(p) && resolvePublishedTranslation(p, locale)).map(p => ({ ...p, translations: { [locale]: resolvePublishedTranslation(p, locale)! } })));
 export async function getPublished(locale: Locale, slug: string) { return (await listPublished(locale)).find(p => p.slug === slug) || null; }
 export const listPosts = async () => orderPosts((await readDatabase()).posts);
 export function mediaInPost(post: Post): Media[] { return Object.values(post.translations).flatMap(t => [...(t.cover ? [t.cover] : []), ...t.images, ...t.attachments]); }

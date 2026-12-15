@@ -22,8 +22,17 @@ test('seeds only drafts; filters locale, future dates and private posts, orders 
   assert.equal((await store.listPublished('ko')).length, 0);
   await store.transaction(db => { db.posts.push(post('old'), post('pinned', { pinned: true }), post('private', { status: 'private' }), post('future', { publishedAt: '2099-01-01' }), post('english', { translations: { en: translation() } })); });
   assert.deepEqual((await store.listPublished('ko')).map(p => p.slug), ['pinned', 'old']);
-  assert.deepEqual((await store.listPublished('en')).map(p => p.slug), ['english']);
+  assert.deepEqual((await store.listPublished('en')).map(p => p.slug), ['english', 'pinned', 'old']);
   assert.equal(await store.getPublished('ko', 'private'), null);
+  assert.deepEqual((await store.listPublished('es')).map(p => p.slug), ['pinned', 'old']);
+  assert.equal((await store.getPublished('es', 'old')).translations.es.title, 'Title');
+  assert.equal(await store.getPublished('es', 'private'), null);
+  assert.equal(await store.getPublished('es', 'future'), null);
+  const native = { ...translation(), title: 'Spanish' };
+  assert.equal(store.resolvePublishedTranslation(post('native', { translations: { ko: translation(), es: native } }), 'es').title, 'Spanish');
+  for (const category of ['business', 'resources']) {
+    assert.equal(store.resolvePublishedTranslation(post('filtered', { category }), 'es'), undefined);
+  }
 });
 test('validation rejects paths, duplicate URLs, missing publication content and fabricated media', async () => {
   const db = await store.readDatabase();
