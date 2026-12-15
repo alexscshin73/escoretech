@@ -1,0 +1,13 @@
+[Unit]
+Description=S.CoreTech website Cloudflare Tunnel
+After=network-online.target escoretech-production.service
+Wants=network-online.target
+[Service]
+Type=simple
+EnvironmentFile=/home/scshin/projects/Home/.secrets/escoretech-tunnel.env
+ExecStart=/home/scshin/.local/bin/cloudflared tunnel --no-autoupdate run
+Restart=always
+RestartSec=5
+UMask=0077
+[Install]
+WantedBy=default.target
