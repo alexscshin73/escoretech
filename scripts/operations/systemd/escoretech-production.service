@@ -1,0 +1,18 @@
+[Unit]
+Description=S.CoreTech production website
+After=network-online.target cora-production.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/scshin/projects/Home/releases/20261214-local-production
+Environment=NODE_ENV=production
+EnvironmentFile=/home/scshin/projects/Home/shared/production.env
+ExecStartPre=/home/scshin/.local/bin/node /home/scshin/projects/Home/escoretech/scripts/operations/check-data.cjs
+ExecStart=/home/scshin/.local/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3100
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

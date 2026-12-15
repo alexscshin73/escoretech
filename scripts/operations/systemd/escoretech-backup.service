@@ -1,0 +1,7 @@
+[Unit]
+Description=Verified backup of S.CoreTech persistent content
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/python3 /home/scshin/projects/Home/escoretech/scripts/operations/backup.py --source /home/scshin/projects/Home/shared/insights --destination /home/scshin/projects/Home/backups/local-production
