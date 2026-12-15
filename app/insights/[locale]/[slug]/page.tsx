@@ -31,7 +31,7 @@ export default async function Page({params}:Props) {
   const t=copy[locale];
   return <article lang={locale} className={`${styles.page} ${styles.article}`} data-insight-locales={insightLocales.filter(lang=>all?.translations[lang]).join(',')}>
     <Link href={`/insights/${locale}/`} className={styles.back}>← {t.back}</Link>
-    <InsightArticleContent content={content} locale={locale} category={post.category} publishedAt={post.publishedAt}/>
+    <InsightArticleContent content={content} locale={locale} publishedAt={post.publishedAt}/>
     <InsightShare locale={locale} title={content.title} url={absoluteUrl(postUrl(locale,slug))}/>
   </article>;
 }

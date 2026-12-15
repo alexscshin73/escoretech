@@ -139,7 +139,7 @@ export default function AdminConsole() {
       {preview && <section aria-label="게시글 미리보기">
         <div className={s.previewHeading}><strong>미리보기</strong><span>등록 전 게시글 화면</span><button type="button" className={s.button} onClick={() => setPreview(false)}>작성으로 돌아가기</button></div>
         <article className={`${articleStyles.page} ${articleStyles.article}`} lang={locale}>
-          <InsightArticleContent content={{...translation, title: translation.title || '제목을 입력해 주세요'}} locale={locale} category={draft.category} publishedAt={draft.publishedAt || today()}/>
+          <InsightArticleContent content={{...translation, title: translation.title || '제목을 입력해 주세요'}} locale={locale} publishedAt={draft.publishedAt || today()}/>
         </article>
       </section>}
       </div>
