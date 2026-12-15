@@ -26,6 +26,16 @@ const localeFlags: Record<Locale, string> = {
 export default function Header() {
   const { t, locale, setLocale } = useLanguage();
   const pathname = usePathname();
+  const navigateToTop = (href: string) => {
+    setMobileOpen(false);
+    const target = new URL(href, window.location.origin);
+    if (target.href === window.location.href) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    // Start a new document so page snapping cannot preserve the previous section.
+    window.location.assign(target.href);
+  };
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -33,7 +43,7 @@ export default function Header() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[76px]">
           {/* Logo — h-14 × 1.2 ≈ 68px */}
-          <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center shrink-0">
+          <Link href="/" onNavigate={(event) => { event.preventDefault(); navigateToTop("/"); }} className="flex items-center shrink-0">
             <Image
               src="/logos/logo-full.png"
               alt="S.CoreTech"
@@ -46,10 +56,11 @@ export default function Header() {
 
           {/* Desktop Nav */}
           <nav className="hidden min-[1024px]:flex items-center">
-            {t.header.nav.map((label, i) => (i === 0 || i === 3) ? <NavSubmenu key={i} section={i === 0 ? "about" : "insights"} /> : (
+            {t.header.nav.map((label, i) => (i === 0 || i === 3) ? <NavSubmenu key={i} section={i === 0 ? "about" : "insights"} onMainNavigate={navigateToTop} /> : (
               <Link
                 key={i}
                 href={i === 3 ? `/insights/${locale}/` : t.header.navHrefs[i]}
+                  onNavigate={(event) => { event.preventDefault(); navigateToTop(t.header.navHrefs[i]); }}
                 aria-current={pathname.startsWith(t.header.navHrefs[i].slice(0, -1)) ? "page" : undefined}
                 className={`inline-grid shrink-0 justify-items-center whitespace-nowrap px-2 text-sm min-[1200px]:px-3 min-[1200px]:text-lg leading-7 font-semibold text-gray-900 aria-[current=page]:text-[#4a6fa5] aria-[current=page]:font-bold ${i > 0 ? "border-l border-gray-300" : ""}`}
               >
@@ -132,10 +143,11 @@ export default function Header() {
       {/* Mobile menu */}
       {mobileOpen && (
         <div id="mobile-navigation" className="min-[1024px]:hidden bg-white border-t border-gray-200 px-4 pt-3 pb-4 space-y-1 max-h-[calc(100dvh-76px)] overflow-y-auto">
-          {t.header.nav.map((label, i) => (i === 0 || i === 3) ? <NavSubmenu key={i} section={i === 0 ? "about" : "insights"} mobile onNavigate={() => setMobileOpen(false)} /> : (
+          {t.header.nav.map((label, i) => (i === 0 || i === 3) ? <NavSubmenu key={i} section={i === 0 ? "about" : "insights"} onMainNavigate={navigateToTop} mobile onNavigate={() => setMobileOpen(false)} /> : (
             <Link
               key={i}
               href={i === 3 ? `/insights/${locale}/` : t.header.navHrefs[i]}
+                  onNavigate={(event) => { event.preventDefault(); navigateToTop(t.header.navHrefs[i]); }}
                 aria-current={pathname.startsWith(t.header.navHrefs[i].slice(0, -1)) ? "page" : undefined}
               onClick={() => setMobileOpen(false)}
               className={`block px-3 py-3 text-xl font-semibold text-gray-900 aria-[current=page]:text-[#4a6fa5] aria-[current=page]:font-bold ${i > 0 ? "border-t border-gray-200" : ""}`}
