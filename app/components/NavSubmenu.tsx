@@ -81,7 +81,7 @@ export default function NavSubmenu({ section, mobile = false, onNavigate }: { se
       } else {
         navigate(section === "insights" ? "" : items[0].slug);
       }
-    }} className={`${mobile ? 'w-full text-left px-3 py-3 text-xl' : 'inline-grid justify-items-center whitespace-nowrap px-3 text-lg leading-7'} ${isActive ? 'font-bold' : 'font-semibold'} ${isActive || open ? 'text-[#4a6fa5]' : 'text-gray-900'} hover:text-[#4a6fa5]`}>
+    }} className={`${mobile ? 'w-full text-left px-3 py-3 text-xl' : 'inline-grid justify-items-center whitespace-nowrap px-2 text-sm min-[1200px]:px-3 min-[1200px]:text-lg leading-7'} ${isActive ? 'font-bold' : 'font-semibold'} ${isActive || open ? 'text-[#4a6fa5]' : 'text-gray-900'} hover:text-[#4a6fa5]`}>
       {!mobile && (['es', 'ko', 'en'] as const).map(lang => <span key={lang} lang={lang} aria-hidden="true" className="invisible col-start-1 row-start-1 font-bold">{translations[lang].header.nav[menuIndex]}</span>)}
       <span lang={locale} className="col-start-1 row-start-1">{t.header.nav[menuIndex]}</span>
     </button>

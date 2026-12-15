@@ -39,19 +39,19 @@ export default function Header() {
               alt="S.CoreTech"
               width={260}
               height={78}
-              className="h-[68px] w-auto"
+              className="h-[68px] w-auto min-[1024px]:max-[1199px]:h-[54px]"
               priority
             />
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden min-[1400px]:flex items-center">
+          <nav className="hidden min-[1024px]:flex items-center">
             {t.header.nav.map((label, i) => (i === 0 || i === 3) ? <NavSubmenu key={i} section={i === 0 ? "about" : "insights"} /> : (
               <Link
                 key={i}
                 href={i === 3 ? `/insights/${locale}/` : t.header.navHrefs[i]}
                 aria-current={pathname.startsWith(t.header.navHrefs[i].slice(0, -1)) ? "page" : undefined}
-                className={`inline-grid shrink-0 justify-items-center whitespace-nowrap px-3 text-lg leading-7 font-semibold text-gray-900 aria-[current=page]:text-[#4a6fa5] aria-[current=page]:font-bold ${i > 0 ? "border-l border-gray-300" : ""}`}
+                className={`inline-grid shrink-0 justify-items-center whitespace-nowrap px-2 text-sm min-[1200px]:px-3 min-[1200px]:text-lg leading-7 font-semibold text-gray-900 aria-[current=page]:text-[#4a6fa5] aria-[current=page]:font-bold ${i > 0 ? "border-l border-gray-300" : ""}`}
               >
                 {/* All translations share a cell so the longest sets its width. */}
                 {locales.map((language) => (
@@ -64,7 +64,7 @@ export default function Header() {
             ))}
 
             {/* Language switcher */}
-            <div className="ml-5 flex items-center gap-1 p-1">
+            <div className="ml-2 min-[1200px]:ml-5 flex items-center gap-1 p-1">
               {(["es", "ko", "en"] as Locale[]).map((l) => (
                 <button
                   key={l}
@@ -93,7 +93,7 @@ export default function Header() {
           </nav>
 
           {/* Mobile right side */}
-          <div className="min-[1400px]:hidden flex items-center gap-2">
+          <div className="min-[1024px]:hidden flex items-center gap-2">
             <div className="flex items-center gap-0.5 p-1">
               {(["es", "ko", "en"] as Locale[]).map((l) => (
                 <button
@@ -131,7 +131,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div id="mobile-navigation" className="min-[1400px]:hidden bg-white border-t border-gray-200 px-4 pt-3 pb-4 space-y-1 max-h-[calc(100dvh-76px)] overflow-y-auto">
+        <div id="mobile-navigation" className="min-[1024px]:hidden bg-white border-t border-gray-200 px-4 pt-3 pb-4 space-y-1 max-h-[calc(100dvh-76px)] overflow-y-auto">
           {t.header.nav.map((label, i) => (i === 0 || i === 3) ? <NavSubmenu key={i} section={i === 0 ? "about" : "insights"} mobile onNavigate={() => setMobileOpen(false)} /> : (
             <Link
               key={i}
