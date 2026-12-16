@@ -63,7 +63,7 @@ npm run dev -- --hostname 127.0.0.1 --port 3001
 | `CONTACT_MAIL_API_KEY` | 서버 전용 비밀값. `NEXT_PUBLIC_` 접두어 사용 금지 |
 | `PLAYWRIGHT_MODULE`, `FIREFOX_EXECUTABLE` | 별도 브라우저 검증 스크립트 실행 시 설치 위치 지정 |
 
-새소식 번역은 현재 `http://127.0.0.1:8000/translate`의 로컬 CORA 공유 bunny NLLB 엔진을 사용한다. 이 주소는 현재 구현에 고정되어 있다. 독립 개발 PC에서 번역·메일까지 확인하려면 해당 서비스 접근 구성이 별도로 필요하다. 홈페이지 소스만 복제했다고 이 서비스까지 설치되는 것은 아니다.
+새소식 번역은 현재 `http://127.0.0.1:8000/translate`의 로컬 CORA 공유 bunny NLLB 엔진을 사용한다. 이 주소는 현재 구현에 고정되어 있다. 독립 개발 PC에서 번역·메일까지 확인하려면 해당 서비스 접근 구성이 별도로 필요하다. 홈페이지 소스만 복제했다고 이 서비스까지 설치되는 것은 아니다. 문의 번역은 별도로 `http://127.0.0.1:8001/v1/chat/completions`의 `Qwen/Qwen3.6-35B-A3B-FP8`을 재사용하며 원문 전체를 한 번 요청한다. 두 엔진은 홈페이지 밖의 공유 서비스다. [모델 교체 검토](translation-model-review.md)를 참고한다.
 
 이 서버의 기존 개발 서비스는 `escoretech-dev.service`이며 인수 점검 당시 transient unit(`/run/user/1003/systemd/transient/`)이었다. 이번 인수 정리에서는 영구 user unit으로 변경하지 않았다. 재부팅 후 개발 서버 유지가 필요한 경우 영구 unit 구성이 별도로 필요하다. 개발 서비스와 운영 서비스는 소스 경로, 포트, 데이터 경로를 분리한다.
 
