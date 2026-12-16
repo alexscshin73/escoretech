@@ -2,9 +2,9 @@
 // Struck-through module amounts are illustrative, not additional subscription charges.
 export const kiwiContent = {
   ko: {
-    eyebrow: 'SMART STORE OPERATIONS', title: '매장 운영을 KIWI로 간편하게.',
-    intro: '주문 → 결제 → 주방 → 배달까지 매장에서 일어나는 모든 프로세스를 KIWI 하나로 처리합니다.',
-    contact: 'KIWI 도입 문의', imageAlt: 'KIWI 키오스크 주문과 매장 운영을 보여주는 소개서 이미지', imageNote: '*KIWI 솔루션으로 매장 운영을 효율화합니다.',
+    eyebrow: 'SMART STORE OPERATIONS', title: '비용은 줄이고, 매출은 높이고.\n매장 성장에 맞춰 함께하는 KIWI.',
+    intro: '주문부터 배달까지 매장의 모든 정보를 연결해 전체 프로세스를 한눈에 보여 주고, 반복 업무를 줄여 매장 운영을 효율화합니다.',
+    contact: 'KIWI 도입 문의', imageAlt: 'KIWI 키오스크 주문과 매장 운영을 보여주는 소개서 이미지', imageNote: '*KIWI 솔루션은 적은 인력으로도 매장을 효율적으로 운영할 수 있도록 지원합니다.',
     flowTitle: '주문이 들어오는 순간부터, 하나의 흐름으로.', flowSub: '고객의 주문 채널과 매장 운영, 본사 관리를 연결하는 KIWI 구조입니다.',
     flow: [
       { title: '주문 채널', text: 'Kiosk · POS · 태블릿', detail: 'QR 주문과 배달 앱을 옵션으로 연결' },
@@ -48,8 +48,8 @@ export const kiwiContent = {
     closing: '우리 매장에 맞는 KIWI 구성을 찾아보세요.', closingSub: '매장 규모와 주문 방식에 맞춰 기본 구성과 필요한 연동 옵션을 안내합니다.',
   },
   es: {
-    eyebrow: 'SMART STORE OPERATIONS', title: 'Tu operación, más simple con KIWI.',
-    intro: 'Del pedido al pago, la cocina y la entrega. Conecta la operación de tu negocio con Kiosk, POS y Admin como base.',
+    eyebrow: 'SMART STORE OPERATIONS', title: 'Reduce costos, aumenta tus ventas.\nKIWI crece junto con tu negocio.',
+    intro: 'Conecta toda la información de tu negocio, desde el pedido hasta la entrega,\npara visualizar los procesos de un vistazo, reducir tareas repetitivas y operar con mayor eficiencia.',
     contact: 'Consultar sobre KIWI', imageAlt: 'Imagen del folleto de KIWI que ilustra pedidos en kiosco y operación de tienda', imageNote: '*KIWI optimiza la operación de tu negocio.',
     flowTitle: 'Del primer pedido a una operación conectada.', flowSub: 'KIWI conecta los canales de pedido, la operación del local y la gestión central.',
     flow: [
@@ -94,8 +94,8 @@ export const kiwiContent = {
     closing: 'Encuentra la configuración KIWI para tu negocio.', closingSub: 'Te orientamos sobre la base y las integraciones según el tamaño de tu local y tus canales de pedido.',
   },
   en: {
-    eyebrow: 'SMART STORE OPERATIONS', title: 'Simplify store operations with KIWI.',
-    intro: 'From orders and payments to the kitchen and delivery. Connect your operations around Kiosk, POS, and Admin.',
+    eyebrow: 'SMART STORE OPERATIONS', title: 'Lower costs, increase sales.\nKIWI grows with your store.',
+    intro: 'Connect all your store information, from orders to delivery,\nto see processes at a glance, reduce repetitive tasks, and run your store more efficiently.',
     contact: 'Ask about KIWI', imageAlt: 'KIWI brochure illustration of kiosk ordering and store operations', imageNote: '*KIWI streamlines store operations.',
     flowTitle: 'From the first order to a connected operation.', flowSub: 'KIWI connects ordering channels, in-store operations, and central management.',
     flow: [

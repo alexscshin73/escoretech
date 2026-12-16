@@ -37,4 +37,4 @@ Cloudflare 프로젝트의 Deployments에서 해당 배포로 Rollback할 수 �
 
 검증: lint, TypeScript, 스냅샷 단위 테스트 5개, Firefox 공개 주요 경로·다국어 새소식 필터·상세·이미지·모바일 폭·API 호출 없음·런타임 오류 없음.
 
-2단계 로컬 운영 서버 배포와 복원 검증은 완료했다. 상세 상태는 [로컬 운영 기록](local-production.md)을 참조한다. 운영 도메인 전환과 자동 장애 전환(3~4단계)은 아직 활성화하지 않았다.
+2단계 로컬 운영 서버 배포와 복원 검증은 완료했다. 상세 상태는 [로컬 운영 기록](local-production.md)을 참조한다. 이 문서는 당시 1단계 기록이다. 이후 운영 도메인 및 Worker 구성이 변경되었으므로 현재 배포·장애 전환 상태는 [현재 상태](current-state.md)와 [인수인계](developer-handover.md)를 따른다.

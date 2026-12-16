@@ -12,7 +12,7 @@
       if(!Array.isArray(nodes)||depth>20)throw Error('VALIDATION');
       return nodes.map(node=>{
         if(++count>3000)throw Error('VALIDATION');
-        if(typeof node==='string'){length+=node.length;if(length>12000||node.includes('\0'))throw Error('VALIDATION');return node;}
+        if(typeof node==='string'){length+=node.length;if(length>100000||node.includes('\0'))throw Error('VALIDATION');return node;}
         if(!node||!allowed.has(node.tag))throw Error('VALIDATION');
         const result={tag:node.tag};
         if(node.imageRow!==undefined){if(node.tag!=='div'||node.imageRow!==true||!Array.isArray(node.children)||node.children.length<1||node.children.length>6||node.children.some(n=>!n||n.tag!=='img'))throw Error('VALIDATION');result.imageRow=true;}

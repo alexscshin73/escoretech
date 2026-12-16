@@ -101,7 +101,7 @@ function InquiryForm({ kind }: { kind: "sales" | "support" }) {
           <textarea id={`${kind}-message`} name="message" maxLength={5000} required rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={messageHint} aria-describedby={`${kind}-reply`} className={`${fieldClass} ${styles.message} resize-y`} />
           <p id={`${kind}-reply`} className="mt-2 text-sm text-gray-600">{copy.reply}</p>
         </div>
-        <button type="submit" disabled={status === "sending"} className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#C0556A] text-white font-semibold hover:bg-[#A8445A] transition-colors disabled:opacity-60 disabled:cursor-wait">
+        <button type="submit" disabled={status === "sending"} className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#233672] text-white font-semibold hover:bg-[#18254b] transition-colors disabled:opacity-60 disabled:cursor-wait">
           <Send size={18} />{status === "sending" ? copy.sending : c.submit}
         </button>
         {status === "receiptFailed" && <p role="status" className="text-sm text-[#233672]">{copy.receiptFailed}</p>}

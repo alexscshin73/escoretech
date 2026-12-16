@@ -51,6 +51,26 @@
   }
 }
 
+.pages > .intro {
+  padding-top: 16px;
+}
+
+@media (min-width: 1024px) {
+  .pages > .intro {
+    justify-content: flex-start;
+    padding-block: 20px 60px;
+  }
+
+  .intro::before,
+  .intro::after {
+    content: "";
+  }
+
+  .intro::before { flex-grow: 1; }
+  .intro::after { flex-grow: 3; }
+  .intro > div { flex-shrink: 0; }
+}
+
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   :global(html):has(.pages) {
     scroll-snap-type: y mandatory;
@@ -68,6 +88,16 @@
   }
 }
 
+.intro h2[data-type="section"] {
+  font-size: 20px;
+}
+
+@media (min-width: 640px) {
+  .intro h2[data-type="section"] {
+    font-size: 24px;
+  }
+}
+
 .intro figcaption {
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -82,21 +112,22 @@
 .plan p + p { margin-top: 10px; }
 .amount { margin-top: 16px; }
 .amount strong { color: #26366d; font-size: 38px; line-height: 1.2; font-weight: 700; }
-.period, .baseText, .exampleNote { color: #626262; }
+.baseText, .exampleNote { color: #626262; }
+.period, .savings { color: #1446E0; font-weight: 600; }
 .annual { background: #26366d; border-color: #26366d; color: white; }
 .annual .amount strong { color: white; }
-.annual .period, .savings { color: #ced6eb; }
+.annual .period, .annual .savings { color: #ADCD63; }
 .planHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .freeMonth { padding: 3px 12px; border-radius: 999px; background: #d9f3df; color: #08752e; font-size: 15px; font-weight: 700; white-space: nowrap; }
 .allInOne { background: #e7edf7; margin-top: 24px; padding: 28px 24px 24px; border: 1px solid #cbd6e8; border-radius: 20px; }
 .allInOne h3 { font-size: 26px; font-weight: 700; }
 .baseText { margin-top: 16px; font-size: 20px; line-height: 1.6; }
 .basic { margin-top: 28px; padding: 30px 0; border-block: 1px solid #cbd6e8; }
-.allInOne h4 { font-size: 22px; font-weight: 700; color: #527d18; }
+.allInOne h4 { font-size: 22px; font-weight: 700; color: #1446E0; }
 .basic ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
 .basic li { display: flex; align-items: center; gap: 4px; font-size: 22px; }
-.basic svg { color: #00842d; flex-shrink: 0; }
-.optionsHeading { margin-top: 30px; }
+.basic svg { color: #1446E0; flex-shrink: 0; }
+.optionsHeading { margin-top: 30px; padding-bottom: 12px; border-bottom: 1px solid #cbd6e8; }
 .options > li { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px 0; border-bottom: 1px solid #cbd6e8; }
 .options h5 { font-size: 22px; font-weight: 600; }
 .options p { margin-top: 3px; color: #626262; font-size: 20px; }

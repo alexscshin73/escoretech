@@ -17,22 +17,39 @@ before(async () => { temp = await fs.mkdtemp(path.join(os.tmpdir(), 'insights-se
 after(async () => { await fs.rm(temp, { recursive: true, force: true }); });
 const translation = () => ({ title: 'Title', summary: 'Summary', body: 'Body', images: [], attachments: [] });
 const post = (slug, extra = {}) => ({ id: slug, slug, category: 'product-info', status: 'published', pinned: false, publishedAt: '2026-01-01', translations: { ko: translation() }, ...extra });
-test('seeds only drafts; filters locale, future dates and private posts, orders newest entries first', async () => {
+test('seeds only drafts; shows all languages, filters future dates and private posts, orders newest entries first', async () => {
   assert.equal((await store.listPosts()).length, 4);
   assert.equal((await store.listPublished('ko')).length, 0);
   await store.transaction(db => { db.posts.push(post('old'), post('pinned', { pinned: true }), post('private', { status: 'private' }), post('future', { publishedAt: '2099-01-01' }), post('english', { translations: { en: translation() } })); });
-  assert.deepEqual((await store.listPublished('ko')).map(p => p.slug), ['pinned', 'old']);
+  assert.deepEqual((await store.listPublished('ko')).map(p => p.slug), ['english', 'pinned', 'old']);
   assert.deepEqual((await store.listPublished('en')).map(p => p.slug), ['english', 'pinned', 'old']);
   assert.equal(await store.getPublished('ko', 'private'), null);
-  assert.deepEqual((await store.listPublished('es')).map(p => p.slug), ['pinned', 'old']);
+  assert.deepEqual((await store.listPublished('es')).map(p => p.slug), ['english', 'pinned', 'old']);
   assert.equal((await store.getPublished('es', 'old')).translations.es.title, 'Title');
   assert.equal(await store.getPublished('es', 'private'), null);
   assert.equal(await store.getPublished('es', 'future'), null);
   const native = { ...translation(), title: 'Spanish' };
   assert.equal(store.resolvePublishedTranslation(post('native', { translations: { ko: translation(), es: native } }), 'es').title, 'Spanish');
   for (const category of ['business', 'resources']) {
-    assert.equal(store.resolvePublishedTranslation(post('filtered', { category }), 'es'), undefined);
+    assert.equal(store.resolvePublishedTranslation(post('fallback', { category }), 'es').title, 'Title');
   }
+});
+test('every category and source language is readable in every locale without modifying originals', async () => {
+  const originals = [];
+  for (const category of ['product-info', 'business', 'resources']) for (const source of ['ko', 'es', 'en']) {
+    const content = {...translation(), title: `${category}-${source}`, bodyHtml: '<p>Original</p><img src="/unchanged.png">'};
+    const item = post(`all-${category}-${source}`, {category, translations: {[source]: content}});
+    originals.push(item);
+  }
+  await store.transaction(db => {db.posts.push(...originals);});
+  for (const locale of ['ko', 'es', 'en']) for (const original of originals) {
+    const actual = await store.getPublished(locale, original.slug);
+    assert.deepEqual(actual.translations[locale], Object.values(original.translations)[0]);
+    assert.equal(store.resolvePublishedLocale(original, locale), Object.keys(original.translations)[0]);
+  }
+  const saved = (await store.readDatabase()).posts;
+  for (const original of originals) assert.deepEqual(saved.find(p=>p.id===original.id), original);
+  assert.equal(store.resolvePublishedTranslation(post('none', {translations:{}}), 'en'), undefined);
 });
 test('validation rejects paths, duplicate URLs, missing publication content and fabricated media', async () => {
   const db = await store.readDatabase();
@@ -154,4 +171,28 @@ test('orders by newest publication date and newest insertion on ties without mut
   const original = [...posts];
   assert.deepEqual(store.orderPosts(posts).map(p => p.slug), ['latest-date', 'same-day-last', 'same-day-first', 'older-pinned']);
   assert.deepEqual(posts, original);
+});
+
+test('full HTML documents preserve source separately and keep legacy content compatible', async () => {
+  const db = await store.readDatabase();
+  const bodyHtml = '<!doctype html><html lang="ko"><head><style>.chart{display:grid;color:#28643a}</style></head><body><h1>문서 제목</h1><input type="checkbox"><script>window.untrusted=true</script></body></html>';
+  const input = post('html-document', { translations: { ko: { ...translation(), body: '문서 제목', bodyHtml } } });
+  const result = validatePost(input, db, 'html-document-id');
+  assert.equal(result.translations.ko.bodyHtml, bodyHtml);
+  assert.equal(result.translations.ko.bodyRich, undefined);
+  await store.transaction(db => db.posts.push(result));
+  assert.equal((await store.getPublished('ko', 'html-document')).translations.ko.bodyHtml, bodyHtml);
+  assert.equal(validatePost(post('html-legacy'), db, 'legacy-id').translations.ko.bodyHtml, undefined);
+  for (const invalid of [17, {}, 'x'.repeat(200001), '<html>bad\0value</html>']) {
+    assert.throws(() => validatePost(post('html-invalid', { translations: { ko: { ...translation(), bodyHtml: invalid } } }), db, 'invalid-id'));
+  }
+});
+
+test('all body formats accept text beyond the former 12000 character editor limit', async () => {
+  const db = await store.readDatabase();
+  const body = '긴 본문 '.repeat(3000).trim();
+  for (const fields of [{body}, {body,bodyRich:[{tag:'p',children:[body]}]}, {body,bodyHtml:'<!doctype html><html><body>'+body+'</body></html>'}]) {
+    const result=validatePost(post('long-body',{translations:{ko:{...translation(),...fields}}}),db,'long-id');
+    assert.equal(result.translations.ko.body,body);
+  }
 });

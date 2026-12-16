@@ -18,13 +18,13 @@ export default function About({ standalone = false }: { standalone?: boolean }) 
   const a = aboutContent[locale];
 
   return (
-    <section id="nosotros" className="bg-white py-8 lg:flex lg:min-h-[calc(100svh-76px)] lg:items-center lg:py-6 lg:max-xl:py-5 lg:[@media(max-height:700px)]:py-4">
+    <section id="nosotros" data-company-section className="bg-white">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="space-y-12 lg:[@media(max-height:700px)]:space-y-8">
+        <div className="space-y-10 lg:space-y-[clamp(40px,7svh,72px)]">
           <div className="min-w-0">
-            <Heading data-type="hero" data-ko={aboutContent.ko.heading.join("\n")} className={`font-bold leading-[1.3] tracking-tight text-[#233672] ${locale === "ko" ? "text-[25.2px] sm:text-[33.6px] lg:text-[42px]" : "text-2xl sm:text-[clamp(18px,2.5vw,32px)]"}`}>
+            <Heading data-type="hero" data-ko={aboutContent.ko.heading.join("\n")} className="font-bold tracking-tight text-[#233672]">
               {a.heading.map((line, lineIndex) => (
-                <span key={line} className="sm:block">
+                <span key={line} className="block">
                   {line.split(headingHighlights[locale]).map((part, index) => index % 2 === 1
                     ? <span key={index} className="text-[#527D18]">{part}</span>
                     : part)}
@@ -32,22 +32,22 @@ export default function About({ standalone = false }: { standalone?: boolean }) 
                 </span>
               ))}
             </Heading>
-            <p data-type="body" data-ko={[aboutContent.ko.lead, aboutContent.ko.body].join("\n")} className="mt-6 text-xl leading-[1.6] lg:max-xl:leading-[1.5] lg:[@media(max-height:700px)]:text-lg text-slate-600"><strong className="block font-bold text-gray-900">{a.lead}</strong>{a.body}</p>
-            <p data-type="body" data-ko={aboutContent.ko.partnership} className="mt-[1.6em] text-xl leading-[1.6] lg:max-xl:leading-[1.5] lg:[@media(max-height:700px)]:text-lg text-slate-600">{a.partnership.split("\n").map((line, index) => index === 0 ? <strong key={line} className="block font-bold text-gray-900">{line}</strong> : <span key={line} className="block">{line}</span>)}</p>
+            <p data-type="body" data-ko={[aboutContent.ko.lead, aboutContent.ko.body].join("\n")} className="mt-4 text-slate-600"><strong className="block font-bold text-gray-900">{a.lead}</strong>{a.body}</p>
+            <p data-type="body" data-ko={aboutContent.ko.partnership} className="mt-4 text-slate-600">{a.partnership.split("\n").map((line, index) => index === 0 ? <strong key={line} className="block font-bold text-gray-900">{line}</strong> : <span key={line} className="block">{line}</span>)}</p>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <ul className="grid gap-4 sm:grid-cols-2">
             {a.cards.map((card, index) => {
               const icon = icons[index];
               return (
-                <li key={categories[index]} className="min-w-0 rounded-2xl border border-[#CFDCEC] bg-gradient-to-br from-[#EDF2F8] to-[#DCE7F4] px-5 py-4 lg:[@media(max-height:700px)]:px-4 lg:[@media(max-height:700px)]:py-3">
+                <li key={categories[index]} className="min-w-0 rounded-2xl border border-[#CFDCEC] bg-gradient-to-br from-[#EDF2F8] to-[#DCE7F4] p-4 lg:px-5 lg:py-4">
                   <div className="flex items-center gap-3">
                     <div className="min-w-0 flex-1">
-                      <p data-type="caption" data-ko={categories[index]} className="text-xs font-semibold tracking-[0.12em] text-[#718CB8]">{categories[index]}</p>
-                      <h2 data-type="body" data-ko={aboutContent.ko.cards[index].title} className="mt-1 whitespace-nowrap text-lg font-bold leading-snug text-gray-900">{card.title}</h2>
+                      <p data-type="caption" data-ko={categories[index]} className="font-semibold tracking-[0.12em] text-[#718CB8]">{categories[index]}</p>
+                      <h2 data-type="about-card-title" data-ko={aboutContent.ko.cards[index].title} className="mt-1 font-bold text-gray-900">{card.title}</h2>
                     </div>
-                    <Image src={`/about/icons/${icon}.svg`} alt="" width={40} height={40} className="h-10 w-10 shrink-0 object-contain" />
+                    <Image src={`/about/icons/${icon}.svg`} alt="" width={56} height={56} className="h-10 w-10 lg:h-12 lg:w-12 shrink-0 object-contain" />
                   </div>
-                  <p data-type="body" data-ko={aboutContent.ko.cards[index].text} className="mt-3 text-base leading-[1.5] lg:[@media(max-height:700px)]:text-sm text-slate-600">{card.text.split("\n").map(line => <span key={line} className="block">{line}</span>)}</p>
+                  <p data-type="about-card-description" data-ko={aboutContent.ko.cards[index].text} className="mt-2 text-slate-600">{card.text.replace(/\n/g, " ")}</p>
                 </li>
               );
             })}

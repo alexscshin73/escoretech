@@ -12,11 +12,15 @@ export const heroContent = {
     "stats": [
       {
         "value": "Kiosk & Table Order",
-        "label": "Autoservicio para clientes"
+        "label": "Solución para que los clientes completen sus pedidos"
       },
       {
         "value": "POS & Hand POS",
-        "label": "Gestión de pedidos para el personal"
+        "label": "Solución para que el personal procese pedidos"
+      },
+      {
+        "value": "KDS",
+        "label": "Sistema de gestión de cocina: pedidos enviados al instante"
       },
       {
         "value": "Apps de delivery",
@@ -24,23 +28,23 @@ export const heroContent = {
       },
       {
         "value": "Facturación electrónica",
-        "label": "Integración de facturación automática"
-      },
-      {
-        "value": "ERP & Dash Board",
-        "label": "Gestión de tiendas y sucursales"
-      },
-      {
-        "value": "CRM & Marketing",
-        "label": "Gestión y segmentación de clientes"
+        "label": "Soporte de integración de facturación automática"
       },
       {
         "value": "Control de asistencia",
-        "label": "Asistencia con huella y reconocimiento facial"
+        "label": "Control de asistencia con huella y reconocimiento facial"
+      },
+      {
+        "value": "ERP & Dash Board",
+        "label": "Gestión de tiendas y reportes de ventas"
+      },
+      {
+        "value": "CRM & Marketing",
+        "label": "Marketing personalizado para cada cliente"
       },
       {
         "value": "Data & BI",
-        "label": "Informes de análisis de datos"
+        "label": "Optimización e insights basados en análisis de datos"
       }
     ],
     "tagline": "Tu equipo actual, actualizaciones sin costo"
@@ -58,11 +62,15 @@ export const heroContent = {
     "stats": [
       {
         "value": "Kiosk & Table Order",
-        "label": "Customer self-service"
+        "label": "A solution for customers to complete orders themselves"
       },
       {
         "value": "POS & Hand POS",
-        "label": "Staff order processing"
+        "label": "A solution for staff to process orders"
+      },
+      {
+        "value": "KDS",
+        "label": "Kitchen management system sends orders to the kitchen instantly"
       },
       {
         "value": "Delivery App Integration",
@@ -70,23 +78,23 @@ export const heroContent = {
       },
       {
         "value": "Electronic Invoicing",
-        "label": "Automated Factura integration"
-      },
-      {
-        "value": "ERP & Dash Board",
-        "label": "Store and multi-location management"
-      },
-      {
-        "value": "CRM & Marketing",
-        "label": "Customer management and targeting"
+        "label": "Automated invoicing integration support"
       },
       {
         "value": "Digital Attendance",
-        "label": "Fingerprint and facial recognition attendance"
+        "label": "Digital attendance with fingerprint and facial recognition"
+      },
+      {
+        "value": "ERP & Dash Board",
+        "label": "Store management and sales reports"
+      },
+      {
+        "value": "CRM & Marketing",
+        "label": "Personalized marketing for each customer"
       },
       {
         "value": "Data & BI",
-        "label": "Data analysis reports"
+        "label": "Data-driven optimization and insights"
       }
     ],
     "mobileTagline": "Keep your equipment. Free updates.",
@@ -103,11 +111,15 @@ export const heroContent = {
     "stats": [
       {
         "value": "키오스크 & 테이블오더",
-        "label": "고객 셀프서비스"
+        "label": "고객이 직접 주문을 완료하는 솔루션"
       },
       {
         "value": "포스 & 핸드포스",
-        "label": "매장 직원 주문처리"
+        "label": "매장 직원이 주문을 처리하는 솔루션"
+      },
+      {
+        "value": "KDS",
+        "label": "주방관리 시스템으로 주문 즉시 주방에 전달"
       },
       {
         "value": "배달앱 연동",
@@ -115,23 +127,23 @@ export const heroContent = {
       },
       {
         "value": "전자세금계산서",
-        "label": "Factura 자동화 연동"
+        "label": "Facturacíon 자동화 연동 지원"
+      },
+      {
+        "value": "전자근태관리",
+        "label": "지문, 얼굴인식 등 전자 근태관리 솔루션"
       },
       {
         "value": "ERP & 대시보드",
-        "label": "매장 및 다점포 관리"
+        "label": "매장 관리 및 매출 리포트"
       },
       {
         "value": "고객관리 & 마케팅",
-        "label": "고객관리 및 타겟팅"
-      },
-      {
-        "value": "전자 근태기록관리",
-        "label": "지문,얼굴인식 근태관리"
+        "label": "고객별 마케팅 실행 솔루션"
       },
       {
         "value": "데이터 & 비즈니스 분석",
-        "label": "데이터 분석 보고서"
+        "label": "데이터 분석기반 최적화 및 Insight"
       }
     ],
     "tagline": "쓰던 장비 그대로, 추가 비용 없는 업데이트 지원"

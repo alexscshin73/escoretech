@@ -4,6 +4,7 @@ import path from 'node:path';
 import { randomBytes, randomUUID, scryptSync } from 'node:crypto';
 const dir = path.resolve(process.env.INSIGHTS_DATA_DIR || '.data/insights');
 await fs.mkdir(dir, { recursive: true, mode: 0o700 });
+await fs.mkdir(path.join(dir, 'uploads'), { recursive: true, mode: 0o700 });
 const authFile = path.join(dir, 'auth.json');
 try { await fs.access(authFile); console.log('Insights 관리자 설정이 이미 존재합니다. 기존 인증 정보를 유지합니다.'); process.exit(0); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 const password = randomBytes(24).toString('base64url');
@@ -23,7 +24,6 @@ try {
     if (bytes.subarray(0,5).toString() === '%PDF-' && bytes.length <= 10 * 1024 * 1024 && bytes.subarray(-1024).includes(Buffer.from('%%EOF'))) {
       const id = randomUUID(); const filename = `${id}.pdf`;
       const item = { id, url: `/api/insights/media/${id}/`, name: 'KIWI_Presentacion.pdf', alt: 'KIWI 솔루션 소개서', mime: 'application/pdf' };
-      await fs.mkdir(path.join(dir, 'uploads'), { recursive: true, mode: 0o700 });
       await fs.writeFile(path.join(dir, 'uploads', filename), bytes, { mode: 0o600, flag: 'wx' });
       media.push({ ...item, filename }); posts[3].translations.ko.attachments.push(item);
     }

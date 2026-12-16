@@ -1,3 +1,4 @@
+import { validateHtmlDocument, HTML_DOCUMENT_TEXT_LIMIT } from './html-document';
 import { normalizeRichDocument, richPlainText } from './rich-text';
 import type { Database } from './store';
 import type { Category, Locale, Media, Post, Translation } from './types';
@@ -33,7 +34,11 @@ export function validatePost(raw: unknown, db: Database, id: string): Post {
     const t = source as Record<string, unknown>;
     const array = (key: string, image: boolean) => { if (!Array.isArray(t[key]) || t[key].length > 20) throw new InputError('이미지와 첨부파일은 각각 최대 20개입니다.'); return t[key].map(m => media(m, image)); };
     const translation: Translation = { title: text(t.title, 200, '제목', true), summary: text(t.summary === undefined ? '' : t.summary, 500, '요약'), body: text(t.body, 100000, '본문', published), images: array('images', true), attachments: array('attachments', false) };
-    if (t.bodyRich !== undefined) {
+    if (t.bodyHtml !== undefined) {
+      try { translation.bodyHtml = validateHtmlDocument(t.bodyHtml); }
+      catch { throw new InputError('HTML 문서는 200,000자 이내의 전체 HTML 또는 style을 포함한 문서로 입력해 주세요.'); }
+      translation.body = text(t.body, HTML_DOCUMENT_TEXT_LIMIT, '본문', published);
+    } else if (t.bodyRich !== undefined) {
       try { translation.bodyRich = normalizeRichDocument(t.bodyRich, translation.images.length); }
       catch { throw new InputError('본문 서식 또는 사진 연결을 확인해 주세요.'); }
       translation.body = text(richPlainText(translation.bodyRich), 100000, '본문', published);

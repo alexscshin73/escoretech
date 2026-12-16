@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import NavSubmenu from "./NavSubmenu";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
@@ -26,6 +26,24 @@ const localeFlags: Record<Locale, string> = {
 export default function Header() {
   const { t, locale, setLocale } = useLanguage();
   const pathname = usePathname();
+  const router = useRouter();
+  const pendingTop = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (pendingTop.current !== pathname.replace(/\/$/, "")) return;
+    pendingTop.current = null;
+    const root = document.documentElement;
+    const previousSnap = root.style.scrollSnapType;
+    root.style.scrollSnapType = "none";
+    window.scrollTo({ top: 0, behavior: "instant" });
+    // Let the destination's sections finish layout before restoring CSS snapping.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        root.style.scrollSnapType = previousSnap;
+      });
+    });
+    return () => { cancelAnimationFrame(frame); root.style.scrollSnapType = previousSnap; };
+  }, [pathname]);
   const navigateToTop = (href: string) => {
     setMobileOpen(false);
     const target = new URL(href, window.location.origin);
@@ -33,17 +51,21 @@ export default function Header() {
       window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
-    // Start a new document so page snapping cannot preserve the previous section.
-    window.location.assign(target.href);
+    // Keep the shared language provider mounted across menu navigation.
+    // Reset scroll after the destination commits, including pages with scroll snapping.
+    const nextPath = target.pathname.replace(/\/$/, "");
+    pendingTop.current = nextPath !== pathname.replace(/\/$/, "") ? nextPath : null;
+    router.push(`${target.pathname}${target.search}${target.hash}`, { scroll: false });
+    if (pendingTop.current === null) window.scrollTo({ top: 0, behavior: "instant" });
   };
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 shadow-sm">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[76px]">
-          {/* Logo — h-14 × 1.2 ≈ 68px */}
-          <Link href="/" onNavigate={(event) => { event.preventDefault(); navigateToTop("/"); }} className="flex items-center shrink-0">
+          {/* Offset the PNG’s transparent left inset to align the visible brand with the content. */}
+          <Link href="/" onNavigate={(event) => { event.preventDefault(); navigateToTop("/"); }} className="flex items-center shrink-0 -ml-[11.333333px] min-[1024px]:max-[1199px]:-ml-[9px]">
             <Image
               src="/logos/logo-full.png"
               alt="S.CoreTech"
@@ -55,7 +77,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden min-[1024px]:flex items-center">
+          <nav className="hidden min-[1024px]:flex items-center -mr-2">
             {t.header.nav.map((label, i) => (i === 0 || i === 3) ? <NavSubmenu key={i} section={i === 0 ? "about" : "insights"} onMainNavigate={navigateToTop} /> : (
               <Link
                 key={i}

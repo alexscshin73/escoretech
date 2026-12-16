@@ -27,10 +27,10 @@ export default function BrandStory() {
   const copy = content[locale];
 
   return (
-    <section aria-labelledby="brand-story-title" className="bg-white py-10 lg:py-14">
+    <section data-company-section aria-labelledby="brand-story-title" className="bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 id="brand-story-title" data-type="section" data-ko={content.ko.title} className="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-[#233672]">{copy.title}</h2>
-        <p data-type="body" data-ko={content.ko.intro} className="mt-4 text-lg sm:text-xl leading-snug text-slate-600">{copy.intro}</p>
+        <h2 id="brand-story-title" data-type="section" data-ko={content.ko.title} className="font-bold tracking-tight text-[#233672]">{copy.title}</h2>
+        <p data-type="subtitle" data-ko={content.ko.intro} className="mt-4 text-slate-600">{copy.intro}</p>
         <div className="mt-8 grid items-center gap-7 lg:grid-cols-[0.8fr_1.6fr] lg:gap-16">
           <div className="relative flex justify-center lg:after:absolute lg:after:left-[calc(50%+128px)] lg:after:right-[-64px] lg:after:top-1/2 lg:after:h-[2px] lg:after:bg-[#233672]/55">
             <div className="relative isolate flex h-36 w-36 sm:h-44 sm:w-44 lg:h-64 lg:w-64 items-center justify-center rounded-full border border-[#233672]/25 bg-[#CCD9EB] p-5 lg:p-9">
@@ -41,8 +41,8 @@ export default function BrandStory() {
           <ul className="grid gap-3 pl-[18px] sm:pl-[26px]">
             {values.map((value, i) => (
               <li key={value} className="relative grid items-center gap-2 rounded-xl bg-white p-3 sm:grid-cols-[190px_1fr] sm:gap-5 sm:p-4 before:absolute before:top-1/2 before:-left-[18px] before:h-[2px] before:w-4 before:bg-[#233672]/55 sm:before:-left-[26px] sm:before:w-6 after:absolute after:-left-[18px] after:top-0 after:-bottom-3 after:w-[2px] after:bg-[#233672]/55 first:after:top-1/2 last:after:bottom-1/2 sm:after:-left-[26px]">
-                <h3 data-type="item" data-ko={value} className="rounded-full bg-[#233672] px-5 py-2 text-center text-[20px] sm:text-[24px] font-bold text-white">{value}</h3>
-                <p data-type="body" data-ko={content.ko.descriptions[i]} className="min-w-0 px-1 text-[20px] leading-snug [overflow-wrap:anywhere] text-slate-600">{copy.descriptions[i]}</p>
+                <h3 data-type="brand-item" data-ko={value} className="rounded-full bg-[#233672] px-5 py-2 text-center font-bold text-white">{value}</h3>
+                <p data-type="brand-description" data-ko={content.ko.descriptions[i]} className="min-w-0 px-1 [overflow-wrap:anywhere] text-slate-600">{copy.descriptions[i]}</p>
               </li>
             ))}
           </ul>

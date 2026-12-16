@@ -18,6 +18,6 @@ export default function PostCard({ post, locale }: { post: Post; locale: Locale 
     <div className={styles.cardBadges}>{post.category !== 'product-info' && <time className={styles.monthBadge} dateTime={post.publishedAt}>{month}</time>}</div>
     {post.pinned && <span className={styles.pinnedBadge}>{t.pinned}</span>}
     </div>
-    <div className={styles.cardBody}><h2 className={styles.cardTitle}>{content.title}</h2></div>
+    <div className={styles.cardBody}><h2 data-type="item" className={styles.cardTitle}>{content.title}</h2></div>
   </Link></article>;
 }

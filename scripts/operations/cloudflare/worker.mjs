@@ -49,4 +49,5 @@ function mark(response, source, publicUrl) {
   }
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
-export default { fetch(request) { return serve(request); } };
+const worker = { fetch(request) { return serve(request); } };
+export default worker;

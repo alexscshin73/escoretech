@@ -8,7 +8,7 @@ export const dataDirectory = () => {
   return configured || path.join(/* turbopackIgnore: true */ process.cwd(), '.data/insights');
 };
 export type StoredMedia = Media & { filename: string };
-export type Database = { posts: Post[]; media: StoredMedia[]; sessions: { hash: string; expires: number }[]; attempts: { at: number }[] };
+export type Database = { posts: Post[]; media: StoredMedia[]; sessions: { hash: string; expires: number; version?: string }[]; attempts: { at: number }[]; recoveryAttempts?: number[] };
 const initial = (): Database => ({ posts: ['이제 Caja에서 나오셔도 됩니다.', '2027년 전자근태관리 준비', '주문받았다는데, 주방은 모른다고?', 'KIWI 솔루션 소개서'].map((title, i) => ({ id: randomUUID(), slug: i === 3 ? 'kiwi-brochure' : `kiwi-story-0${i + 1}`, category: i === 3 ? 'resources' : 'product-info', status: 'draft', pinned: false, publishedAt: new Date().toISOString().slice(0, 10), translations: { ko: { title, summary: '', body: '', images: [], attachments: [], relatedSolution: '/solutions/kiwi/' } } })), media: [], sessions: [], attempts: [] });
 // Preserve existing post URLs and content while merging the former categories.
 function normalizeCategories(db: Database): Database {
@@ -60,7 +60,13 @@ export async function readDatabase(): Promise<Database> {
   catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; await transaction(() => {}); return readDatabase(); }
 }
 export const listAllPublished = async () => orderPosts((await readDatabase()).posts.filter(isPublished));
-export const resolvePublishedTranslation = (post: Post, locale: Locale) => post.translations[locale] || (post.category === 'product-info' ? post.translations.ko : undefined);
+// Prefer authored content in the reader's language, then a deterministic available original.
+export const resolvePublishedLocale = (post: Post, locale: Locale): Locale | undefined =>
+  [locale, 'ko', 'es', 'en'].find(lang => post.translations[lang as Locale]) as Locale | undefined;
+export const resolvePublishedTranslation = (post: Post, locale: Locale) => {
+  const source = resolvePublishedLocale(post, locale);
+  return source ? post.translations[source] : undefined;
+};
 export const listPublished = async (locale: Locale) => orderPosts((await readDatabase()).posts.filter(p => isPublished(p) && resolvePublishedTranslation(p, locale)).map(p => ({ ...p, translations: { [locale]: resolvePublishedTranslation(p, locale)! } })));
 export async function getPublished(locale: Locale, slug: string) { return (await listPublished(locale)).find(p => p.slug === slug) || null; }
 export const listPosts = async () => orderPosts((await readDatabase()).posts);

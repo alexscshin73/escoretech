@@ -22,10 +22,20 @@ await writeFile(path.join(stage, 'lib/insights/public-snapshot.json'), JSON.stri
 await writeFile(path.join(stage, 'lib/insights/store.ts'), `import data from './public-snapshot.json';
 import type { Post, Locale } from './types';
 const posts = data as Post[];
+export const resolvePublishedLocale = (post: Post, locale: Locale): Locale | undefined =>
+  [locale, 'ko', 'es', 'en'].find(lang => post.translations[lang as Locale]) as Locale | undefined;
+export const resolvePublishedTranslation = (post: Post, locale: Locale) => {
+  const source = resolvePublishedLocale(post, locale);
+  return source ? post.translations[source] : undefined;
+};
 export async function listAllPublished() { return posts; }
-export async function listPublished(locale: Locale) { return posts.filter(p => p.translations[locale]).map(p => ({...p, translations: {[locale]: p.translations[locale]}})); }
+export async function listPublished(locale: Locale) { return posts.filter(p => resolvePublishedTranslation(p, locale)).map(p => ({...p, translations: {[locale]: resolvePublishedTranslation(p, locale)!}})); }
 export async function getPublished(locale: Locale, slug: string) { return (await listPublished(locale)).find(p => p.slug === slug); }
 `);
+// A read-only fallback has no translation API: display the preserved authored document.
+await rm(path.join(stage, 'lib/insights/translation.ts'));
+await rm(path.join(stage, 'lib/insights/recovery.ts'));
+await copyFile(path.join(root, 'scripts/backup/InsightTranslation.tsx'), path.join(stage, 'app/components/insights/InsightTranslation.tsx'));
 const uploads = await realpath(path.join(data, 'uploads'));
 await mkdir(path.join(stage, 'public/backup-media'), { recursive: true });
 for (const file of files) {
@@ -41,14 +51,18 @@ async function edit(name, transform) {
   await writeFile(target, next);
 }
 for (const name of ['app/page.tsx', 'app/about/page.tsx', 'app/sitemap.ts']) await edit(name, s => s.replace(/export const dynamic\s*=\s*['"]force-dynamic['"];?/, 'export const dynamic="force-static";'));
+await edit('app/manifest.ts', s => 'export const dynamic = "force-static";\n' + s);
 await edit('app/robots.ts', s => 'export const dynamic = "force-static";\n' + s);
 await edit('app/insights/[locale]/page.tsx', s => s
   .replace("import type { Metadata }", "import { Suspense } from 'react';\nimport type { Metadata }")
   .replace("export const dynamic='force-dynamic';", "export const dynamicParams=false;\nexport function generateStaticParams() { return insightLocales.map(locale => ({locale})); }")
   .replace('Page({params,searchParams}:Props)', 'Page({params}:Props)')
   .replace(/  const \{category\}=await searchParams;[\s\S]*?  return <InsightsList[^;]+;/, '  return <Suspense><InsightsList posts={await listPublished(locale)} locale={locale}/></Suspense>;'));
-await edit('app/insights/[locale]/[slug]/page.tsx', s => s.replace("export const dynamic='force-dynamic';", `export const dynamicParams=false;
-export async function generateStaticParams() { return (await listAllPublished()).flatMap(post => insightLocales.filter(locale => post.translations[locale]).map(locale => ({locale, slug:post.slug}))); }`));
+await edit('app/insights/[locale]/[slug]/page.tsx', s => s
+  .replace("import { translationRevision } from '@/lib/insights/translation';", '')
+  .replace('const revision = translationRevision(source, [JSON.stringify(content)]);', 'const revision = "static-original";')
+  .replace("export const dynamic='force-dynamic';", `export const dynamicParams=false;
+export async function generateStaticParams() { return (await listAllPublished()).flatMap(post => insightLocales.map(locale => ({locale, slug:post.slug}))); }`));
 await edit('app/components/insights/InsightsList.tsx', s => s
   .replace("import { useRouter }", "import { useRouter, useSearchParams }")
   .replace("import Link from 'next/link';", '')

@@ -2,9 +2,9 @@
 /* Small rich-text toolbar backed by a strictly allowlisted document tree. */
 (() => {
   const labels={
-    ko:['사진','문단','글꼴','크기','굵게','기울임','밑줄','취소선','글자색','배경색','왼쪽 정렬','가운데 정렬','오른쪽 정렬','양쪽 정렬','인용','표','링크','글머리 목록','번호 목록','구분선','서식 지우기','실행 취소','다시 실행','위치','본문','제목 1','제목 2','기본서체','명조체','고정폭','삽입','취소','주소','표 행 수','표 열 수','표시할 글자','올바른 주소를 입력하세요.','내용을 입력해 주세요. (최대 12,000자)'],
-    es:['Foto','Párrafo','Fuente','Tamaño','Negrita','Cursiva','Subrayado','Tachado','Color de texto','Color de fondo','Alinear izquierda','Centrar','Alinear derecha','Justificar','Cita','Tabla','Enlace','Viñetas','Lista numerada','Separador','Quitar formato','Deshacer','Rehacer','Ubicación','Texto','Título 1','Título 2','Predeterminada','Serif','Monoespaciada','Insertar','Cancelar','Dirección','Filas','Columnas','Texto del enlace','Introduce una dirección válida.','Escribe contenido (máximo 12.000 caracteres).'],
-    en:['Photo','Paragraph','Font','Size','Bold','Italic','Underline','Strikethrough','Text color','Highlight','Align left','Align center','Align right','Justify','Quote','Table','Link','Bulleted list','Numbered list','Divider','Clear formatting','Undo','Redo','Location','Body','Heading 1','Heading 2','Default font','Serif','Monospace','Insert','Cancel','Address','Rows','Columns','Link text','Enter a valid address.','Enter content (up to 12,000 characters).']
+    ko:['사진','문단','글꼴','크기','굵게','기울임','밑줄','취소선','글자색','배경색','왼쪽 정렬','가운데 정렬','오른쪽 정렬','양쪽 정렬','인용','표','링크','글머리 목록','번호 목록','구분선','서식 지우기','실행 취소','다시 실행','위치','본문','제목 1','제목 2','기본서체','명조체','고정폭','삽입','취소','주소','표 행 수','표 열 수','표시할 글자','올바른 주소를 입력하세요.','내용을 입력해 주세요.'],
+    es:['Foto','Párrafo','Fuente','Tamaño','Negrita','Cursiva','Subrayado','Tachado','Color de texto','Color de fondo','Alinear izquierda','Centrar','Alinear derecha','Justificar','Cita','Tabla','Enlace','Viñetas','Lista numerada','Separador','Quitar formato','Deshacer','Rehacer','Ubicación','Texto','Título 1','Título 2','Predeterminada','Serif','Monoespaciada','Insertar','Cancelar','Dirección','Filas','Columnas','Texto del enlace','Introduce una dirección válida.','Escribe contenido.'],
+    en:['Photo','Paragraph','Font','Size','Bold','Italic','Underline','Strikethrough','Text color','Highlight','Align left','Align center','Align right','Justify','Quote','Table','Link','Bulleted list','Numbered list','Divider','Clear formatting','Undo','Redo','Location','Body','Heading 1','Heading 2','Default font','Serif','Monospace','Insert','Cancel','Address','Rows','Columns','Link text','Enter a valid address.','Enter content.']
   };
   const escape=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icons={photo:'▧',bold:'<b>B</b>',italic:'<i>I</i>',underline:'<u>U</u>',strikeThrough:'<s>S</s>',justifyLeft:'☰',justifyCenter:'≡',justifyRight:'☰',justifyFull:'▤',quote:'❝',table:'⊞',link:'↗',insertUnorderedList:'• ≡',insertOrderedList:'1. ≡',insertHorizontalRule:'—',removeFormat:'T×',undo:'↶',redo:'↷',location:'⌖'};
@@ -22,11 +22,14 @@
   function color(value){if(/^#[a-f0-9]{6}$/i.test(value))return value;const m=value.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);return m?'#'+m.slice(1).map(n=>Number(n).toString(16).padStart(2,'0')).join(''):undefined;}
   function fromDOM(root){
     function read(node){
+      if(!node)return null;
       if(node.nodeType===3)return node.textContent;
       if(node.nodeType!==1||node.hasAttribute('data-editor-control'))return null;
       if(node.hasAttribute('data-photo-frame'))return read(node.querySelector('img[data-photo]'));
       let tag=node.tagName.toLowerCase();
-      if(['script','style','iframe','object','svg','math','input','button','textarea'].includes(tag))return null;
+      // Exported image figures carry their caption/link metadata on the image.
+      if(tag==='figure'&&node.querySelector('img[data-photo]'))return read(node.querySelector('img[data-photo]'));
+      if(['script','style','iframe','object','embed','svg','math','form','input','button','textarea','select','option','link','meta','base','template','noscript'].includes(tag))return null;
       if(tag==='img'){const photo=Number(node.dataset.photo);return Number.isInteger(photo)&&node.hasAttribute('data-photo')?{tag,photo,...Object.fromEntries(['caption','align','layout','href'].filter(key=>node.dataset[key]).map(key=>[key,node.dataset[key]])),...(node.dataset.width?{width:Number(node.dataset.width)}:{})}:null;}
       const children=[...node.childNodes].map(read).filter(n=>n!==null).flat();
       const allowed=['p','div','h2','h3','h4','span','strong','b','em','i','u','s','strike','sub','sup','blockquote','ul','ol','li','br','hr','table','thead','tbody','tr','td','th','a','font'];
@@ -44,13 +47,13 @@
     }
     return TMMSRich.normalize([...root.childNodes].map(read).filter(n=>n!==null).flat());
   }
-  window.createMissionRichEditor=function(editor,toolbar,{language='ko',document:doc,text='',getImages,onPhoto,onFiles,getCover,onCover,onRemovePhoto,coverLabels}){
+  window.createMissionRichEditor=function(editor,toolbar,{language='ko',document:doc,text='',getImages,onPhoto,onFiles,getCover,onCover,onRemovePhoto,coverLabels,onCommand}){
     const t=labels[language]||labels.ko;
     editor.innerHTML=doc?TMMSRich.html(doc,getImages()):escape(text).replace(/\n/g,'<br>');
     let savedRange=null;
     function remember(){const selection=window.getSelection();if(selection.rangeCount&&editor.contains(selection.anchorNode)&&editor.contains(selection.focusNode))savedRange=selection.getRangeAt(0).cloneRange();}
     function restore(){editor.focus();const selection=window.getSelection();selection.removeAllRanges();if(savedRange&&editor.contains(savedRange.commonAncestorContainer)){selection.addRange(savedRange);}else{const range=document.createRange();range.selectNodeContents(editor);range.collapse(false);selection.addRange(range);}}
-    function command(name,value){restore();document.execCommand('styleWithCSS',false,false);document.execCommand(name,false,value);remember();update();}
+    function command(name,value){if(onCommand?.(name,value))return;restore();document.execCommand('styleWithCSS',false,false);document.execCommand(name,false,value);remember();update();}
     function update(){toolbar.querySelectorAll('[data-command]').forEach(button=>{if(['bold','italic','underline','strikeThrough','insertUnorderedList','insertOrderedList'].includes(button.dataset.command)){button.setAttribute('aria-pressed',String(document.queryCommandState(button.dataset.command)));}});}
     const button=(key,index,cmd=key)=>`<button type="button" data-${cmd===key?'command':'action'}="${key}" title="${escape(t[index])}" aria-label="${escape(t[index])}">${icons[key]}</button>`;
     const special=(key,index)=>`<button type="button" data-action="${key}" title="${escape(t[index])}" aria-label="${escape(t[index])}">${icons[key]}</button>`;
@@ -76,7 +79,7 @@
     }
     for(const kind of ['table','link','location'])toolbar.querySelector(`[data-action=${kind}]`).onclick=()=>dialog(kind);
     editor.addEventListener('keyup',()=>{remember();update();});editor.addEventListener('mouseup',()=>{remember();update();});editor.addEventListener('input',remember);editor.addEventListener('blur',remember);
-    editor.addEventListener('paste',event=>{if(event.target.closest('[data-editor-control]'))return;event.preventDefault();remember();const files=[...event.clipboardData.files].filter(file=>file.type.startsWith('image/'));if(files.length){onFiles(files);return;}const plain=event.clipboardData.getData('text/plain');command('insertText',plain.slice(0,12000));});
+    editor.addEventListener('paste',event=>{if(event.target.closest('[data-editor-control]'))return;event.preventDefault();remember();const files=[...event.clipboardData.files].filter(file=>file.type.startsWith('image/'));if(files.length){onFiles(files);return;}const plain=event.clipboardData.getData('text/plain');command('insertText',plain);});
     let draggedPhoto=null,dropTarget=null,dropSide=null,pendingFileDrop=null;
     const clearDrop=()=>{editor.querySelectorAll('[data-drop-side]').forEach(n=>delete n.dataset.dropSide);dropTarget=null;dropSide=null;};
     const findDrop=(x,y)=>{clearDrop();const target=document.elementFromPoint(x,y)?.closest('[data-photo-frame]');if(!target||target===draggedPhoto||!editor.contains(target))return;const r=target.querySelector('img').getBoundingClientRect();dropSide=x<r.left+r.width*.3?'left':x>r.right-r.width*.3?'right':y<r.top+r.height/2?'above':'below';dropTarget=target;target.dataset.dropSide=dropSide;};
@@ -182,7 +185,28 @@
     editor.addEventListener('pointerdown',event=>{if(!event.target.closest('[data-photo-frame]'))editor.querySelectorAll('.is-resizing').forEach(node=>node.classList.remove('is-resizing'));});
     refreshPhotos();
     return {
-      read(){const document=fromDOM(editor);const body=TMMSRich.plain(document).trim();if(body.length>12000){editor.focus();throw Error('VALIDATION');}return {body,bodyRich:document};},
+      exportHTML(){return TMMSRich.html(fromDOM(editor),getImages()) || '<p><br></p>';},
+      importHTML(source){
+        if(typeof source!=='string'||source.length>200000||source.includes('\0'))throw Error('VALIDATION');
+        // A template is inert: pasted scripts, handlers and remote resources never enter the live document.
+        const template=document.createElement('template');template.innerHTML=source;
+        template.content.querySelectorAll('script,style,iframe,object,embed,svg,math,form,input,button,textarea,select,option,link,meta,base,template,noscript').forEach(node=>node.remove());
+        const images=getImages();
+        const absolute=value=>{try{return new URL(value,window.location.href).href;}catch{return null;}};
+        template.content.querySelectorAll('img').forEach(img=>{
+          const source=img.getAttribute('src');
+          const index=source?images.findIndex(url=>absolute(url)===absolute(source)):-1;
+          // Only images already uploaded for this post can enter its document tree.
+          if(index<0){img.remove();return;}
+          img.dataset.photo=String(index);
+        });
+        const tree=fromDOM(template.content),body=TMMSRich.plain(tree).trim();
+        if(body.length>100000)throw Error('VALIDATION');
+        const safeHTML=TMMSRich.html(tree,images);
+        editor.innerHTML=safeHTML; savedRange=null; refreshPhotos();
+        return {body,bodyRich:tree};
+      },
+      read(){const document=fromDOM(editor);const body=TMMSRich.plain(document).trim();if(body.length>100000){editor.focus();throw Error('VALIDATION');}return {body,bodyRich:document};},
       insertPhotos(indices){
         const destination=pendingFileDrop;pendingFileDrop=null;
         command('insertHTML',indices.map(i=>`<p><img data-photo="${i}" src="${escape(getImages()[i])}" alt=""></p>`).join('')+'<p><br></p>');

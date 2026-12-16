@@ -3,10 +3,25 @@
 import Link from "next/link";
 import HeroText from "./HeroText";
 import { heroContent } from "../data/hero";
-import { ArrowRight, Tablet, Monitor, Bike, ReceiptText, Network, Users, Fingerprint, ChartNoAxesCombined } from "lucide-react";
+import { ArrowRight, Tablet, Monitor, Bike, Network, Users, Fingerprint, ChartNoAxesCombined } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
 
-const solutionIcons = [Tablet, Monitor, Bike, ReceiptText, Network, Users, Fingerprint, ChartNoAxesCombined];
+function KdsIcon({ size = 32, strokeWidth = 1.75 }: { size?: number; strokeWidth?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-solution-icon="kds">
+    <rect x="2" y="3" width="20" height="15" rx="2" />
+    <path d="M8 22h8M12 18v4M2 7h20M12 7v11M5 10h4M5 13h3M15 10h4M15 13l1.5 1.5L19 12" />
+  </svg>;
+}
+
+function TaxIcon({ size = 32, strokeWidth = 1.75 }: { size?: number; strokeWidth?: number }) {
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-solution-icon="tax">
+    <path d="M4 3l2 1 2-1 2 1 2-1 2 1 2-1 2 1 2-1v18l-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+    <text x="12" y="12.5" textAnchor="middle" fill="currentColor" stroke="none" fontFamily="Arial, sans-serif" fontSize="6.5" fontWeight="700">TAX</text>
+    <path d="M8 16h8" />
+  </svg>;
+}
+
+const solutionIcons = [Tablet, Monitor, KdsIcon, Bike, TaxIcon, Fingerprint, Network, Users, ChartNoAxesCombined];
 
 export default function Hero() {
   const { locale } = useLanguage();
@@ -24,11 +39,11 @@ export default function Hero() {
       <div className="absolute top-20 right-0 w-96 h-96 rounded-full bg-[#C0556A]/10 blur-3xl" />
       <div className="absolute bottom-10 left-10 w-72 h-72 rounded-full bg-white/5 blur-2xl" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8 lg:pt-[clamp(24px,5svh,64px)] lg:pb-[clamp(12px,2.5svh,32px)] w-full">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[var(--company-top)] pb-8 lg:pb-[clamp(48px,12svh,144px)] w-full flex flex-col gap-12 lg:gap-[clamp(40px,8svh,96px)] lg:min-h-[calc(100svh-76px)] lg:justify-between">
         <div className="grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] gap-8 items-center">
           <div className="text-white">
-            <h1 className="text-[25.2px] sm:text-[33.6px] lg:text-[42px] font-bold leading-tight tracking-tight mb-2">
-              {locale !== "ko" && <span className="block text-[clamp(18px,5.7vw,33.6px)] lg:hidden">
+            <h1 className="text-[length:var(--type-hero)] font-bold leading-tight tracking-tight mb-4 lg:mb-[clamp(16px,2.7svh,32px)]">
+              {locale !== "ko" && <span className="block lg:hidden">
                 <span className="block text-[#A4D936]">{heroContent[locale].mobileHeadline1}</span>
                 <span className="block">{heroContent[locale].mobileHeadline2}</span>
               </span>}
@@ -37,14 +52,14 @@ export default function Hero() {
                 <HeroText reference={ko.headline2}>{h.headline2}</HeroText>
               </span>
             </h1>
-            <p className="mb-6 lg:[@media(max-height:700px)]:mb-4 text-sm sm:text-base leading-relaxed text-blue-100">
+            <p className="mb-8 lg:mb-[clamp(24px,4.5svh,48px)] text-[length:var(--type-subtitle)] leading-relaxed text-blue-100">
               {locale === "en" && <span className="block lg:hidden">{heroContent.en.mobileTagline}</span>}
               <span className={locale === "en" ? "hidden lg:block" : "block"}>
                 <HeroText reference={tagline(ko.tagline)}>{tagline(h.tagline)}</HeroText>
               </span>
             </p>
-            <p className="text-lg sm:text-xl text-blue-100/80 max-w-lg mb-8 lg:[@media(max-height:700px)]:mb-3 leading-relaxed">
-              <span className="block text-base leading-relaxed lg:hidden">{description(h.mobileSub)}</span>
+            <p className="text-[length:var(--type-body)] text-blue-100/80 mb-10 lg:mb-[clamp(24px,5.3svh,56px)] leading-relaxed">
+              <span className="block leading-relaxed lg:hidden">{description(h.mobileSub)}</span>
               <span className="hidden lg:block"><HeroText reference={description(ko.sub)}>{description(h.sub)}</HeroText></span>
             </p>
             <div className="flex flex-wrap items-start gap-4">
@@ -64,14 +79,14 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="flex justify-center lg:justify-end">
+          <div className="flex justify-center">
             <Link
               href="/solutions/#kiwi"
               aria-label={h.kiwiTooltip}
               data-link-tooltip={h.kiwiTooltip}
-              className="relative flex items-center justify-center w-full max-w-80 aspect-square sm:max-w-96 lg:max-w-[clamp(260px,44svh,440px)] rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              className="relative flex items-center justify-center w-[70%] max-w-[224px] aspect-square sm:max-w-[268.8px] lg:max-w-[clamp(182px,30.8svh,308px)] rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
               <div className="absolute inset-0 rounded-full bg-white/[0.03] border border-white/15" />
-              <div className="absolute inset-6 sm:inset-8 rounded-full border border-white/20 bg-[radial-gradient(circle_at_35%_25%,#304D78_0%,#192E50_75%)] shadow-[0_20px_60px_rgba(15,30,55,0.3)]" />
+              <div className="absolute inset-[16.8px] sm:inset-[22.4px] rounded-full border border-white/20 bg-[radial-gradient(circle_at_35%_25%,#304D78_0%,#192E50_75%)] shadow-[0_20px_60px_rgba(15,30,55,0.3)]" />
               <div
                 role="img"
                 aria-label="KIWI"
@@ -91,7 +106,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-16 lg:[@media(max-height:700px)]:mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-5">
           {h.stats.map((item, index) => {
             const Icon = solutionIcons[index];
             return (
@@ -103,8 +118,8 @@ export default function Hero() {
                 <Icon size={32} strokeWidth={1.75} />
               </span>
               <div className="min-w-0 flex-1">
-              <HeroText reference={ko.stats[index].value} className="w-full text-white font-bold text-lg sm:text-xl">{item.value}</HeroText>
-              <HeroText reference={ko.stats[index].label} className="w-full text-white text-sm mt-2">{item.label}</HeroText>
+              <HeroText reference={ko.stats[index].value} className="w-full text-white font-bold text-[length:var(--type-item)] sm:leading-5">{item.value}</HeroText>
+              <HeroText reference={ko.stats[index].label} className="w-full text-white text-[length:var(--type-detail)] leading-4 mt-2">{item.label}</HeroText>
               </div>
             </div>
             );

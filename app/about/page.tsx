@@ -8,7 +8,7 @@ import BrandStory from "../components/BrandStory";
 export const metadata: Metadata = { title: "Nosotros | S.CoreTech", openGraph: { title: "Nosotros | S.CoreTech", url: "https://escoretech.com.mx/about/" } };
 
 export default function Page() {
-  return <TypographyScope><About standalone /><Philosophy /><BrandStory /><LatestInsights /></TypographyScope>;
+  return <TypographyScope company><About standalone /><Philosophy /><BrandStory /><LatestInsights /></TypographyScope>;
 }
 
 export const dynamic = "force-dynamic";
