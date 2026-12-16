@@ -5,7 +5,7 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/home/scshin/projects/Home/releases/20261216-contact-qwen
+WorkingDirectory=/home/scshin/projects/Home/releases/20261216-contact-origin
 Environment=NODE_ENV=production
 EnvironmentFile=/home/scshin/projects/Home/shared/production.env
 ExecStartPre=/home/scshin/.local/bin/node /home/scshin/projects/Home/escoretech/scripts/operations/check-data.cjs
