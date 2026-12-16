@@ -11,7 +11,7 @@
 
 ## 로컬 서버
 
-- 릴리스: `/home/scshin/projects/Home/releases/20261216-home-share`
+- 릴리스: `/home/scshin/projects/Home/releases/20261216-contact-layout`
 - 내부 주소: `http://127.0.0.1:3100`
 - 영구 데이터: `/home/scshin/projects/Home/shared/insights`
 - 비밀 설정: `/home/scshin/projects/Home/shared/production.env` (Git 제외)
@@ -47,7 +47,7 @@ journalctl --user -u escoretech-production.service -n 80
 - 고정 정적 백업: `https://d27e2598.escoretech.pages.dev`
 - 응답 확인 헤더: `X-Escoretech-Source: local`, `backup`, `unavailable`
 
-로컬 응답이 5xx이거나 15초 안에 연결되지 않으면 GET/HEAD 페이지는 백업을 제공한다. `/api`, `/admin` 및 쓰기 요청은 503으로 실패를 명시한다. 404는 로컬 응답을 유지한다. 백업에 쿠키를 전달하지 않으며 전환 응답은 캐시하지 않는다. 기존 CORA 메일 DNS와 Tunnel 경로는 유지했다.
+로컬 응답이 5xx이거나 15초(문의 POST는 번역·메일 발송을 위해 90초) 안에 응답하지 않으면 GET/HEAD 페이지는 백업을 제공한다. `/api`, `/admin` 및 쓰기 요청은 503으로 실패를 명시한다. 404는 로컬 응답을 유지한다. 백업에 쿠키를 전달하지 않으며 전환 응답은 캐시하지 않는다. 기존 CORA 메일 DNS와 Tunnel 경로는 유지했다.
 
 두 운영 도메인 모두 실제 서비스 중지·재시작으로 정상 200 → 백업 200 → 정상 200을 검증했다. 장애 중 관리자/API는 503이었다. 시험 후 서비스를 정상 복구했고 임시 시험 도메인은 삭제했다.
 

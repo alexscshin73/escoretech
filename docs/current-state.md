@@ -90,20 +90,20 @@
 - `scripts/insights-reset-password.mjs`는 보호된 표준 입력으로만 비밀번호를 받아 현재/초기화 해시를 설정한다. 서비스 중지·비공개 백업 후 실행하며 콘텐츠와 업로드는 보존한다.
 - 기존·추가 인증 테스트 20개, 별도 데이터/가짜 메일 서버를 사용한 브라우저 초기화 전체 흐름, 운영 두 도메인 로그인 및 실제 메일 서비스의 승인 메일 발송 응답을 확인했다. 받은편지함 수신 여부는 미확인이다.
 
-### 브라우저별 본문 너비 — 소스 검증 완료, 운영 미배포 (2026-12-16)
+### 브라우저별 본문 너비 — 운영 반영 완료 (2026-12-16)
 
 - `app/globals.css`의 공통 `--container-7xl`을 `80rem`에서 `1280px`로 명시했다. 브라우저 기본 글자 크기가 커져도 본문 최대 너비와 중앙 배치를 유지한다. 솔루션의 전체 너비 배경 패널 규칙은 유지한다.
 - 1440px 화면에서 기본 글자 크기 20px일 때 기존 본문이 1440px 전체로 확장되는 현상을 재현했다. 변경 후에는 1280px와 좌우 80px 여백을 유지했다. 기본 16px 화면의 전후 스크린샷 해시는 동일했다.
 - 홈·회사소개·솔루션·구축사례·문의 × 390/1440/1920px × 기본 글자 16/20px의 30개 조합에서 최대 너비와 중앙 정렬을 검증했다. lint와 운영 빌드 통과.
 - 실제 사용자 Chrome/Edge의 버전·확대율·computed CSS는 확인하지 못했으므로 사용자 증상의 원인을 확정하지 않는다. 이 검증은 Firefox에서 글자 크기 차이를 재현한 범위다. 확대율·사이드바로 CSS viewport가 1280px 이하가 되면 바깥 여백이 줄어드는 반응형 동작은 유지한다.
-- 운영은 아직 `20261216-home-share`다. 앞선 문의 번역 변경과 함께 배포 승인 대기 중이다.
+- 사용자 배포 승인 후 `20261216-contact-layout` 운영 릴리스에 반영했다.
 
-### 문의 원문·번역 병기 — 소스 검증 완료, 운영 미배포 (2026-12-16)
+### 문의 원문·번역 병기 — 운영 반영 완료 (2026-12-16)
 
 - 담당자 및 고객 확인 메일에 한국어 원문+스페인어 번역 또는 스페인어 원문+한국어 번역을 동일하게 넣는다. 영어는 원문만 전송한다.
 - 규칙 기반 본문 언어 판정, 모호한 짧은 문구의 UI 언어 보조, 로컬 번역 모듈 사용 및 고객 문의의 웹사이트 영구 캐시 제외를 적용했다.
 - 테스트 53개, lint·타입·운영 빌드, 실제 로컬 번역+모의 메일 검증을 통과했다. 실제 메일은 보내지 않았다.
-- `20261216-contact-bilingual` 릴리스와 문의 POST 전용 Worker 90초 대기 설정을 준비했다. 운영 전환은 자동 승인 검토에서 차단되어 `20261216-home-share`를 유지한다. 사용자 배포 승인 후 앱·Worker를 함께 적용한다.
+- 사용자 배포 승인 후 `20261216-contact-layout` 릴리스와 문의 POST 전용 Worker 90초 대기를 함께 적용했다. 두 도메인 홈·문의·새소식 HTTP 200 및 local 응답, 배포 Worker 소스 일치를 확인했다.
 - 상세: [문의 메일](contact-mail.md).
 
 ### 새소식·관리자 편집 — 운영 반영 완료
@@ -124,7 +124,7 @@
 ### 실행 서비스
 
 - 2026-12-16 `systemctl --user show escoretech-production.service` 확인 결과: `active/running`.
-- 실행 중 서비스의 `WorkingDirectory`: `/home/scshin/projects/Home/releases/20261216-home-share`.
+- 실행 중 서비스의 `WorkingDirectory`: `/home/scshin/projects/Home/releases/20261216-contact-layout`.
 - 설치된 서비스 설정: `/home/scshin/.config/systemd/user/escoretech-production.service`.
 - 개발 소스와 운영 릴리스는 별도다. 소스 수정만으로 운영 반영을 주장하지 않는다.
 - 기존 운영 문서상 영구 데이터 경로는 `/home/scshin/projects/Home/shared/insights`이다. 이번 확인에서는 비밀 환경 파일과 운영 데이터 내용을 열지 않았으므로 실제 환경 변수 값은 재검증하지 않았다.
@@ -157,14 +157,13 @@
 
 ## 현재 배포 검증 및 복귀 경로
 
-- 릴리스: `20261216-home-share`. 확인 날짜: 2026-12-16 (America/Mexico_City).
-- `app/page.tsx`에 홈페이지 전용 공유 제목·한국어 설명·회사 로고·canonical·Twitter 미리보기를 명시했다. 회사 로고 원본을 재사용하며 새소식 글별 공유 설정은 유지한다.
-- webpack 빌드/TypeScript·변경 파일 ESLint·diff 검사 통과. 격리 서버 및 운영 apex/www에서 3종 crawler User-Agent로 head 메타데이터를 확인하고 Kakao User-Agent로 로고 PNG HTTP 200을 확인했다. 주요 5개 운영 경로 HTTP 200.
-- 실제 메신저 앱 표시와 캐시 갱신은 직접 검증하지 않았다.
-- 직전 번역 캐시 배포의 32개 테스트, 일반/HTML/rich 브라우저 검증을 유지한다. 재전환·캐시 응답 속도와 제약은 새소식 개발문서를 따른다.
-- 이전 릴리스: `/home/scshin/projects/Home/releases/20261216-insights-translation-cache`.
-- 전환 전 서비스 설정: `/home/scshin/projects/Home/backups/deploy-home-share-20261216/escoretech-production.service`.
-- 복귀 시 서비스 설정 복원·daemon-reload/restart 후 응답을 검증한다. 영구 데이터와 인증 설정은 덮어쓰지 않는다.
+- 릴리스: `20261216-contact-layout`. 확인 날짜: 2026-12-16 (America/Mexico_City), 소스 커밋 `7764bf0`.
+- 문의 한↔서 번역 병기와 영어 원문 전송, 공통 최대 본문 너비 1280px를 운영에 적용했다. Worker의 문의 POST 대기시간은 90초로 변경했고 기타 요청은 기존 15초다. DNS·라우트는 변경하지 않았다.
+- 사전 테스트 53개, lint·타입·운영 빌드, 실제 로컬 번역+모의 메일, 너비 30개 조합 검증을 통과했다. 운영 apex/www 홈·문의·새소식 200/local 및 Worker 원본 일치를 확인했다. 운영 홈·솔루션 × PC/모바일 × 글자 크기 16/20px의 8개 조합에서 1280px 최대 너비·중앙 정렬을 확인했다.
+- 실제 메일을 새로 발송하거나 고객 받은편지함을 확인하지 않았다. 기존 발송 메일은 바뀌지 않는다. 실제 사용자 Edge 환경은 미확인이다.
+- 이전 릴리스: `/home/scshin/projects/Home/releases/20261216-home-share`.
+- 복귀 설정·이전 Worker 원본: `/home/scshin/projects/Home/backups/deploy-contact-layout-20261216/`.
+- 복귀 시 서비스 unit 복원·daemon-reload/restart 및 필요한 경우 백업 Worker 재배포 후 응답을 검증한다. 영구 데이터·인증은 덮어쓰지 않는다. Pages 정적 백업은 이번 작업에서 갱신하지 않았다.
 
 ### 바로가기 회사 아이콘 — 운영 반영 완료
 

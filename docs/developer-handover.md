@@ -10,7 +10,7 @@
 | 운영 주소 | `https://escoretech.com.mx/`, `https://www.escoretech.com.mx/` |
 | 소스 저장소 | [alexscshin73/escoretech](https://github.com/alexscshin73/escoretech), 공개 저장소, 기본 브랜치 `main` |
 | 개발 소스 | `/home/scshin/projects/Home/escoretech` |
-| 현재 운영 릴리스 | `/home/scshin/projects/Home/releases/20261216-home-share` |
+| 현재 운영 릴리스 | `/home/scshin/projects/Home/releases/20261216-contact-layout` |
 | 운영 프로세스 | `escoretech-production.service`, `127.0.0.1:3100` |
 | 운영 데이터 | `/home/scshin/projects/Home/shared/insights` |
 | 운영 비밀 설정 | `/home/scshin/projects/Home/shared/production.env`, Git 제외 |
@@ -28,7 +28,7 @@
 | 구축사례 | 두 사례와 이미지 갤러리, 기존 카테고리 경로의 통합 페이지 연결 | `app/references/`, `References.tsx`, `CaseHeading*`, `CaseGallery*`, `app/data/caseStudies.ts`; [구축사례](references-development.md) |
 | 새소식 | 공개 글은 선택 언어에 관계없이 목록에 표시, 원문 보존, 언어 변경 시 본문 자동 번역, 대표 이미지·첨부 | `app/insights/`, `app/components/insights/`, `lib/insights/`; [새소식](insights-development.md) |
 | 관리자 | 로그인·복구, 작성·수정·공개, 일반/HTML 편집, 이미지 붙여넣기·대표 이미지 선택 | `app/admin/`, `public/editor/`; [관리자](insights-admin.md), [편집기](insights-rich-editor.md) |
-| 문의 | 서버에서 기존 CORE-MAIL API로 문의 전달; 원문·번역 병기 구현은 검증 완료·운영 미배포 ([상태](contact-mail.md)) | `app/api/contact/route.ts`, `lib/contact/send.ts`; [메일](contact-mail.md) |
+| 문의 | 서버에서 기존 CORE-MAIL API로 문의 전달; 원문·번역 병기 운영 반영 완료 ([상태](contact-mail.md)) | `app/api/contact/route.ts`, `lib/contact/send.ts`; [메일](contact-mail.md) |
 | 운영 | 영구 데이터 검사, 백업, 정적 스냅샷, 장애 시 읽기 전용 서비스 | `scripts/operations/`, `scripts/backup/`, `scripts/build-backup.mjs`; [운영](local-production.md) |
 
 메뉴별 콘텐츠는 데이터 파일과 해당 컴포넌트에서 관리한다. 문구 변경은 세 언어를 함께 확인하고, 회사소개 전용 글꼴 규칙을 다른 메뉴의 전역 CSS에 확장하지 않는다. 이미지 원본은 `public/` 아래의 해당 메뉴 디렉터리에서 관리한다.
@@ -131,7 +131,7 @@ curl -I https://www.escoretech.com.mx/
 
 `npm run build:backup`은 읽기 전용 스냅샷을 만드는 작업이며 Cloudflare 업로드 명령이 아니다. 공개 데이터만 포함되었는지 확인한 후 Pages에 별도 배포하고 `scripts/operations/cloudflare/worker.mjs`의 `BACKUP` 주소 및 실제 Worker를 함께 갱신한다. 스냅샷의 원본 커밋 기록은 깨끗한 작업 트리에서 생성할 때에만 정확한 소스 추적 근거가 된다.
 
-현재 문서상 백업 주소는 `https://d27e2598.escoretech.pages.dev`다. 새 글이나 이미지가 자동 동기화되지 않는다. 로컬 서버가 5xx 또는 15초 이내 응답하지 않으면 GET/HEAD 페이지를 백업으로 제공한다. 관리자·API·쓰기 요청은 503이며, 번역 엔진도 정적 사이트에서 실행되지 않는다. 404는 정상 원본의 응답을 유지한다.
+현재 문서상 백업 주소는 `https://d27e2598.escoretech.pages.dev`다. 새 글이나 이미지가 자동 동기화되지 않는다. 로컬 서버가 5xx 또는 15초 이내 응답하지 않으면 GET/HEAD 페이지를 백업으로 제공한다. 문의 POST만 번역과 두 메일 전송을 위해 90초를 허용하며 백업으로 재전송하지 않는다. 관리자·API·쓰기 요청은 503이며, 번역 엔진도 정적 사이트에서 실행되지 않는다. 404는 정상 원본의 응답을 유지한다.
 
 장애 시 `X-Escoretech-Source`와 두 사용자 서비스의 상태·로그를 먼저 확인한다. 앱 회귀는 이전 릴리스로 `WorkingDirectory`를 되돌려 재시작하는 방식으로 복구한다. 콘텐츠 구조 변경이 있었다면 이전 앱이 현재 데이터를 읽을 수 있는지도 확인한다. 소스 롤백만으로 데이터가 과거로 돌아가지는 않는다.
 
