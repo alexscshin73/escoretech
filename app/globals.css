@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* Keep the content column independent of browser default font preferences. */
+  --container-7xl: 1280px;
   --color-brand-red: #C0556A;
   --color-brand-red-dark: #A8445A;
   --color-brand-navy: #4A6FA5;
