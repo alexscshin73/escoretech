@@ -1,3 +1,5 @@
+import { inquiryLanguage, translateInquiry } from './translation';
+
 export type Inquiry = { kind: 'sales' | 'support'; name: string; email: string; message: string; locale?: 'ko' | 'es' | 'en' };
 
 export function parseInquiry(raw: unknown): Inquiry | null {
@@ -20,21 +22,34 @@ const mailCopy = {
   en: { sales: 'Sales inquiry', support: 'Technical support', title: 'Subject', name: 'Name', email: 'Email', message: 'Message', confirmation: 'Inquiry sent', notice: 'We have emailed your inquiry to the responsible team.', recipient: 'Team email', footer: 'This is an automatic confirmation. For further inquiries, contact the team email above.' },
 };
 
-export async function sendInquiry(inquiry: Inquiry, transport: typeof fetch = fetch): Promise<{ sent: true; confirmationSent: boolean }> {
+export async function sendInquiry(inquiry: Inquiry, transport: typeof fetch = fetch, translate: typeof translateInquiry = translateInquiry): Promise<{ sent: true; confirmationSent: boolean }> {
   const base = process.env.CONTACT_MAIL_API_URL;
   const key = process.env.CONTACT_MAIL_API_KEY;
   if (!base || !key) throw new Error('mail_unavailable');
   const recipient = inquiry.kind === 'sales' ? 'sales@escoretech.com.mx' : 'cs@escoretech.com.mx';
-  const copy = mailCopy[inquiry.locale ?? 'ko'];
-  const subject = copy[inquiry.kind];
-  const body = `${copy.title}: ${subject}\n${copy.name}: ${inquiry.name}\n${copy.email}: ${inquiry.email}\n\n${copy.message}\n${inquiry.message}`;
+  const source = inquiryLanguage(inquiry.message, inquiry.locale);
+  const target = source === 'ko' ? 'es' : source === 'es' ? 'ko' : undefined;
+  const copy = mailCopy[source];
+  const other = target ? mailCopy[target] : undefined;
+  // Finish translation before sending either email; a retry cannot duplicate a delivered inquiry.
+  const translated = target ? await translate(inquiry.message, source, target) : undefined;
+  if (target && (typeof translated !== 'string' || !translated.trim())) throw new Error('translation_unavailable');
+  const subject = [copy[inquiry.kind], other?.[inquiry.kind]].filter(Boolean).join(' / ');
+  const section = (language: keyof typeof mailCopy, message: string) => {
+    const c = mailCopy[language];
+    return `${c.title}: ${c[inquiry.kind]}\n${c.name}: ${inquiry.name}\n${c.email}: ${inquiry.email}\n\n${c.message}\n${message}`;
+  };
+  const labels = {ko: '한국어', es: 'Español', en: 'English'};
+  const body = target
+    ? `[Original / 원문: ${labels[source]}]\n${section(source, inquiry.message)}\n\n---\n[Traducción automática / 자동 번역: ${labels[target]}]\n${section(target, translated!)}\n\n자동 번역으로 오류가 있을 수 있습니다. / La traducción automática puede contener errores.`
+    : section(source, inquiry.message);
 
   async function send(to: string, subject: string, body: string) {
     const response = await transport(new URL('/api/v1/notifications', base!), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-API-Key': key! },
       body: JSON.stringify({ to, subject, body }),
-      signal: AbortSignal.timeout(30000), redirect: 'error', cache: 'no-store',
+      signal: AbortSignal.timeout(20000), redirect: 'error', cache: 'no-store',
     });
     if (!response.ok) throw new Error('mail_failed');
     const result = await response.json();
@@ -44,7 +59,7 @@ export async function sendInquiry(inquiry: Inquiry, transport: typeof fetch = fe
   await send(recipient, subject, body);
   // A failed receipt must not encourage resubmitting an already delivered inquiry.
   try {
-    await send(inquiry.email, `[S.CoreTech] ${copy.confirmation}`, `${copy.notice}\n${copy.recipient}: ${recipient}\n\n${body}\n\n${copy.footer}`);
+    await send(inquiry.email, `[S.CoreTech] ${[copy.confirmation, other?.confirmation].filter(Boolean).join(" / ")}`, `${copy.notice}${other ? `\n${other.notice}` : ""}\n${copy.recipient}: ${recipient}\n\n${body}\n\n${copy.footer}${other ? `\n${other.footer}` : ""}`);
     return { sent: true, confirmationSent: true };
   } catch {
     return { sent: true, confirmationSent: false };

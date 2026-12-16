@@ -28,7 +28,7 @@
 | 구축사례 | 두 사례와 이미지 갤러리, 기존 카테고리 경로의 통합 페이지 연결 | `app/references/`, `References.tsx`, `CaseHeading*`, `CaseGallery*`, `app/data/caseStudies.ts`; [구축사례](references-development.md) |
 | 새소식 | 공개 글은 선택 언어에 관계없이 목록에 표시, 원문 보존, 언어 변경 시 본문 자동 번역, 대표 이미지·첨부 | `app/insights/`, `app/components/insights/`, `lib/insights/`; [새소식](insights-development.md) |
 | 관리자 | 로그인·복구, 작성·수정·공개, 일반/HTML 편집, 이미지 붙여넣기·대표 이미지 선택 | `app/admin/`, `public/editor/`; [관리자](insights-admin.md), [편집기](insights-rich-editor.md) |
-| 문의 | 서버에서 기존 CORE-MAIL API로 문의 전달 | `app/api/contact/route.ts`, `lib/contact/send.ts`; [메일](contact-mail.md) |
+| 문의 | 서버에서 기존 CORE-MAIL API로 문의 전달; 원문·번역 병기 구현은 검증 완료·운영 미배포 ([상태](contact-mail.md)) | `app/api/contact/route.ts`, `lib/contact/send.ts`; [메일](contact-mail.md) |
 | 운영 | 영구 데이터 검사, 백업, 정적 스냅샷, 장애 시 읽기 전용 서비스 | `scripts/operations/`, `scripts/backup/`, `scripts/build-backup.mjs`; [운영](local-production.md) |
 
 메뉴별 콘텐츠는 데이터 파일과 해당 컴포넌트에서 관리한다. 문구 변경은 세 언어를 함께 확인하고, 회사소개 전용 글꼴 규칙을 다른 메뉴의 전역 CSS에 확장하지 않는다. 이미지 원본은 `public/` 아래의 해당 메뉴 디렉터리에서 관리한다.

@@ -29,3 +29,15 @@ test('runtime environment is not treated as a fetch function', async () => {
     assert.equal(response.headers.get('X-Escoretech-Source'), 'local');
   } finally { globalThis.fetch = original; }
 });
+
+ test('only contact POST has a translation-aware upstream deadline', async () => {
+  const original = AbortSignal.timeout;
+  const deadlines = [];
+  AbortSignal.timeout = ms => { deadlines.push(ms); return original(ms); };
+  try {
+    for (const req of [request('/api/contact/','POST'), request('/api/contact','POST'), request('/api/contact/'), request('/api/other','POST'), request('/')]) {
+      await serve(req, async()=> new Response('ok'));
+    }
+    assert.deepEqual(deadlines,[90000,90000,15000,15000,15000]);
+  } finally { AbortSignal.timeout = original; }
+});

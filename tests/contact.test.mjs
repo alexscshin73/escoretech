@@ -28,7 +28,8 @@ test('sends structured inquiry first, then localized confirmation to customer', 
     assert.equal(messages[1].to,sample.email);
     assert(messages[1].body.includes(to));
     assert(messages[1].body.includes(messages[0].body));
-    if(locale==='ko') assert.equal(messages[0].body,`제목: ${kind==='sales'?'도입 문의':'AS 문의'}\n이름: ${sample.name}\n이메일: ${sample.email}\n\n내용\n${sample.message}`);
+    assert(messages[0].body.includes('Message\nPlease explain KIWI.')); // English text overrides UI locale.
+    assert(!messages[0].body.includes('자동 번역'));
   }
 });
 test('confirmation failure preserves successful staff delivery',async()=>{
@@ -51,4 +52,53 @@ test('does not claim success for errors or an unconfirmed send',async()=>{
   let called=false;
   await assert.rejects(sendInquiry(sample,async()=>{called=true;}));
   assert.equal(called,false);
+});
+
+const { inquiryLanguage, translateInquiry } = require(process.env.CONTACT_TEST_BUILD + '/translation.js');
+test('detects body language independently from the interface, with an ambiguous-text fallback', () => {
+  assert.equal(inquiryLanguage('안녕하세요. KIWI 도입 비용을 알려주세요.', 'es'), 'ko');
+  assert.equal(inquiryLanguage('Hola, necesito informacion sobre el precio para mi tienda.', 'en'), 'es');
+  assert.equal(inquiryLanguage('Please send pricing information for our store.', 'ko'), 'en');
+  assert.equal(inquiryLanguage('KIWI POS', 'es'), 'es');
+});
+test('both recipients receive the unchanged original and the same single translation', async () => {
+  process.env.CONTACT_MAIL_API_KEY='test-key';
+  for (const [source,target,message,translation] of [
+    ['ko','es','도입 비용을 알려주세요.','Por favor, indique el costo.'],
+    ['es','ko','Hola, quiero saber el precio.','안녕하세요, 가격을 알고 싶습니다.'],
+  ]) {
+    const messages=[]; let calls=0;
+    await sendInquiry({...sample,message,locale:'en'}, async (_url, options) => {
+      const payload=JSON.parse(options.body); messages.push(payload);
+      return Response.json({sent:true,to:payload.to});
+    }, async (text,from,to) => {calls++;assert.equal(text,message);assert.equal(from,source);assert.equal(to,target);return translation;});
+    assert.equal(calls,1);
+    assert.equal(messages.length,2);
+    for (const mail of messages) {assert(mail.body.includes(message));assert(mail.body.includes(translation));assert(mail.body.indexOf(message)<mail.body.indexOf(translation));}
+    assert(messages[1].body.includes(messages[0].body));
+  }
+});
+test('English sends no translation request even on a Korean interface', async () => {
+  await sendInquiry({...sample,locale:'ko'}, async (_url,options) => Response.json({sent:true,to:JSON.parse(options.body).to}), async()=>{assert.fail('English must not be translated');});
+});
+test('translation failure sends neither email and allows a safe retry', async () => {
+  for (const translate of [async()=>{throw new Error('offline');}, async()=> '']) {
+    let calls=0;
+    await assert.rejects(sendInquiry({...sample,message:'가격을 알려주세요.'},async()=>{calls++;},translate));
+    assert.equal(calls,0);
+  }
+});
+test('local translation adapter validates output and covers long input in bounded chunks', async () => {
+  const input='문의 내용입니다. '.repeat(150); const chunks=[];
+  const result=await translateInquiry(input,'ko','es',async (url,options)=>{
+    assert.equal(url,'http://127.0.0.1:8000/translate');
+    assert.equal(options.cache,'no-store');
+    const data=JSON.parse(options.body);chunks.push(data.text);assert(data.text.length<=501);
+    assert.equal(data.source_lang,'ko'); assert.equal(data.target_lang,'es');
+    return Response.json({translation:'Traducción.'});
+  });
+  assert.equal(chunks.join(''),input);assert(chunks.length>1);assert(result.includes('Traducción.'));
+  for(const response of [Response.json({translation:''}),Response.json({translation:32}),new Response('',{status:503})]) {
+    await assert.rejects(translateInquiry('test','es','ko',async()=>response));
+  }
 });

@@ -9,12 +9,14 @@ export async function serve(request, fetcher = fetch) {
   const headers = new Headers(request.headers);
   headers.set('X-Forwarded-Host', url.host);
   headers.set('X-Forwarded-Proto', 'https');
+  // Contact may run local translation (45s) plus two mail sends (20s each).
+  const timeout = request.method === 'POST' && /^\/api\/contact\/?$/.test(url.pathname) ? 90000 : 15000;
   let response;
   try {
     response = await fetcher(new Request(upstream, {
       method: request.method, headers,
       body: readOnly ? undefined : request.body,
-      redirect: 'manual', signal: AbortSignal.timeout(15000),
+      redirect: 'manual', signal: AbortSignal.timeout(timeout),
       duplex: 'half',
     }));
     if (response.status < 500) return mark(response, 'local', url);
