@@ -131,3 +131,31 @@ test('allows both official domains through the proxy while rejecting untrusted o
   assert.equal(allowedInquiryOrigin(request('http://localhost:3100')),true);
   assert.equal(allowedInquiryOrigin(request('https://www.escoretech.com.mx'),'https://preview.example'),false);
 });
+
+test('retranslates Han-contaminated Korean from the original within the same deadline', async () => {
+  const original='Quiero su sistema para mi restaurante. Contacten conmigo.';
+  const signals=[];let calls=0;
+  const result=await translateInquiry(original,'es','ko',async (_url,options)=>{
+    const data=JSON.parse(options.body);signals.push(options.signal);calls++;
+    assert.equal(data.messages[1].content,original);
+    assert.match(data.messages[0].content,/한글/);
+    if(calls===2)assert.match(data.messages[0].content,/failed the Korean script check/);
+    return Response.json({choices:[{finish_reason:'stop',message:{content:calls===1?'貴社 시스템을 도입하고 싶습니다.':'귀사의 시스템을 도입하고 싶습니다. 연락 부탁드립니다.'}}]});
+  });
+  assert.equal(calls,2);assert.equal(signals[0],signals[1]);assert.match(result,/귀사의/);assert.doesNotMatch(result,/\p{Script=Han}/u);
+});
+test('persistent Han or Japanese contamination fails before either email is sent', async () => {
+  for(const bad of ['귀사의 系統을 원합니다.','你好，请联系我。','システム 문의','こんにちは']) {
+    let attempts=0,emails=0;
+    await assert.rejects(sendInquiry({...sample,message:'Hola, quiero su sistema.'},async()=>{emails++;},
+      (text,source,target)=>translateInquiry(text,source,target,async()=>{attempts++;return Response.json({choices:[{finish_reason:'stop',message:{content:bad}}]});})));
+    assert.equal(attempts,2);assert.equal(emails,0);
+  }
+});
+test('clean Korean preserves Latin brands and amounts without a retry', async () => {
+  let calls=0;
+  const result=await translateInquiry('Precio de KIWI POS: 999 MXN','es','ko',async()=>{
+    calls++;return Response.json({choices:[{finish_reason:'stop',message:{content:'KIWI POS 가격: 999 MXN'}}]});
+  });
+  assert.equal(calls,1);assert.equal(result,'KIWI POS 가격: 999 MXN');
+});
