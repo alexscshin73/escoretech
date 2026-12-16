@@ -101,12 +101,10 @@
 ### 문의 원문·번역 병기 — 운영 반영 완료 (2026-12-16)
 
 - 담당자 및 고객 확인 메일에 한국어 원문+스페인어 번역 또는 스페인어 원문+한국어 번역을 동일하게 넣는다. 영어는 원문만 전송한다.
-- 규칙 기반 본문 언어 판정, 모호한 짧은 문구의 UI 언어 보조, 로컬 번역 모듈 사용 및 고객 문의의 웹사이트 영구 캐시 제외를 적용했다.
-- 테스트 53개, lint·타입·운영 빌드, 실제 로컬 번역+모의 메일 검증을 통과했다. 실제 메일은 보내지 않았다.
-- 사용자 배포 승인 후 `20261216-contact-layout` 릴리스와 문의 POST 전용 Worker 90초 대기를 함께 적용했다. 두 도메인 홈·문의·새소식 HTTP 200 및 local 응답, 배포 Worker 소스 일치를 확인했다.
-- 상세: [문의 메일](contact-mail.md).
-
-- 문의 품질 개선 소스 검증 완료: 로컬 Qwen3.6-35B-A3B-FP8 전체 문맥 번역, 비추론 모드·업무 용어 지침·잘린 응답 거부. 테스트 54개 및 lint·타입·운영 빌드 통과. 합성 양방향 6개와 실제 모델+모의 메일 검증 완료. 운영 전환은 아래 배포 기록을 따른다. 전체 모델 교체는 [검토 문서](translation-model-review.md)에 정리했다.
+- 본문 언어를 우선 판정하고 모호한 짧은 문구에 UI 언어를 보조로 사용한다. 고객 문의는 홈페이지 영구 번역 캐시에 저장하지 않는다.
+- 문의는 이미 실행 중인 로컬 `Qwen/Qwen3.6-35B-A3B-FP8`(8001)의 비추론 모드로 전체 원문을 한 번 번역한다. 500자 분할을 제거하고 업무 용어·금액·부정·날짜 보존 지침을 적용했다. 실패·빈 응답·잘린 응답은 메일 발송 전에 거부한다.
+- `20261216-contact-qwen` 운영 릴리스 적용. 테스트 54개, lint·타입·운영 빌드, 양방향 합성 문의 6개 및 실제 모델+모의 메일 검증 완료. 두 도메인 홈·문의·새소식 HTTP 200/local 확인. 실제 메일은 보내지 않았다.
+- 새소식 NLLB 및 공유 모델 서버 설정은 유지했다. 전체 모델 교체 결론·잔여 번역 오차·검증 범위는 [모델 검토](translation-model-review.md), 메일 흐름은 [문의 메일](contact-mail.md)을 따른다.
 
 ### 새소식·관리자 편집 — 운영 반영 완료
 
@@ -126,7 +124,7 @@
 ### 실행 서비스
 
 - 2026-12-16 `systemctl --user show escoretech-production.service` 확인 결과: `active/running`.
-- 실행 중 서비스의 `WorkingDirectory`: `/home/scshin/projects/Home/releases/20261216-contact-layout`.
+- 실행 중 서비스의 `WorkingDirectory`: `/home/scshin/projects/Home/releases/20261216-contact-qwen`.
 - 설치된 서비스 설정: `/home/scshin/.config/systemd/user/escoretech-production.service`.
 - 개발 소스와 운영 릴리스는 별도다. 소스 수정만으로 운영 반영을 주장하지 않는다.
 - 기존 운영 문서상 영구 데이터 경로는 `/home/scshin/projects/Home/shared/insights`이다. 이번 확인에서는 비밀 환경 파일과 운영 데이터 내용을 열지 않았으므로 실제 환경 변수 값은 재검증하지 않았다.
@@ -159,13 +157,13 @@
 
 ## 현재 배포 검증 및 복귀 경로
 
-- 릴리스: `20261216-contact-layout`. 확인 날짜: 2026-12-16 (America/Mexico_City), 소스 커밋 `7764bf0`.
-- 문의 한↔서 번역 병기와 영어 원문 전송, 공통 최대 본문 너비 1280px를 운영에 적용했다. Worker의 문의 POST 대기시간은 90초로 변경했고 기타 요청은 기존 15초다. DNS·라우트는 변경하지 않았다.
-- 사전 테스트 53개, lint·타입·운영 빌드, 실제 로컬 번역+모의 메일, 너비 30개 조합 검증을 통과했다. 운영 apex/www 홈·문의·새소식 200/local 및 Worker 원본 일치를 확인했다. 운영 홈·솔루션 × PC/모바일 × 글자 크기 16/20px의 8개 조합에서 1280px 최대 너비·중앙 정렬을 확인했다.
-- 실제 메일을 새로 발송하거나 고객 받은편지함을 확인하지 않았다. 기존 발송 메일은 바뀌지 않는다. 실제 사용자 Edge 환경은 미확인이다.
-- 이전 릴리스: `/home/scshin/projects/Home/releases/20261216-home-share`.
-- 복귀 설정·이전 Worker 원본: `/home/scshin/projects/Home/backups/deploy-contact-layout-20261216/`.
-- 복귀 시 서비스 unit 복원·daemon-reload/restart 및 필요한 경우 백업 Worker 재배포 후 응답을 검증한다. 영구 데이터·인증은 덮어쓰지 않는다. Pages 정적 백업은 이번 작업에서 갱신하지 않았다.
+- 릴리스: `20261216-contact-qwen`. 확인 날짜: 2026-12-16 (America/Mexico_City), 소스 커밋 `56ccfbc`.
+- 문의 번역을 로컬 Qwen 전체 문맥 번역으로 변경했다. 영어 원문 전송, 공통 최대 본문 너비 1280px, Worker 문의 POST 90초/기타 15초 설정은 유지한다. Worker·DNS·라우트·공유 모델 서버는 변경하지 않았다.
+- 테스트 54개, lint·타입·운영 빌드 통과. 양방향 합성 문의 6개와 실제 모델+모의 메일을 확인했다. 운영 apex/www 홈·문의·새소식 6개 요청의 200/local 및 서비스 active를 확인했다.
+- 실제 메일 발송·받은편지함·동시 모델 부하는 미검증이다. 이전 발송 메일은 바뀌지 않는다. 앞선 릴리스에서 확인한 1280px 중앙 정렬은 이번 변경 범위 밖이며 실제 사용자 Edge 환경은 여전히 미확인이다.
+- 이전 릴리스: `/home/scshin/projects/Home/releases/20261216-contact-layout`.
+- 복귀 unit: `/home/scshin/projects/Home/backups/deploy-contact-qwen-20261216/escoretech-production.service`.
+- 복귀 시 unit 복원·daemon-reload/restart 후 응답을 검증한다. 이번 변경의 복귀에는 Worker 수정이 필요 없다. 영구 데이터·인증은 덮어쓰지 않는다. Pages 정적 백업은 갱신하지 않았다.
 
 ### 바로가기 회사 아이콘 — 운영 반영 완료
 
