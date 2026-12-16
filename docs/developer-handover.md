@@ -10,7 +10,7 @@
 | 운영 주소 | `https://escoretech.com.mx/`, `https://www.escoretech.com.mx/` |
 | 소스 저장소 | [alexscshin73/escoretech](https://github.com/alexscshin73/escoretech), 공개 저장소, 기본 브랜치 `main` |
 | 개발 소스 | `/home/scshin/projects/Home/escoretech` |
-| 현재 운영 릴리스 | `/home/scshin/projects/Home/releases/20261216-contact-origin` |
+| 현재 운영 릴리스 | `/home/scshin/projects/Home/releases/20261216-contact-hangul` |
 | 운영 프로세스 | `escoretech-production.service`, `127.0.0.1:3100` |
 | 운영 데이터 | `/home/scshin/projects/Home/shared/insights` |
 | 운영 비밀 설정 | `/home/scshin/projects/Home/shared/production.env`, Git 제외 |

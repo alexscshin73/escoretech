@@ -11,7 +11,7 @@
 
 ## 로컬 서버
 
-- 릴리스: `/home/scshin/projects/Home/releases/20261216-contact-origin`
+- 릴리스: `/home/scshin/projects/Home/releases/20261216-contact-hangul`
 - 내부 주소: `http://127.0.0.1:3100`
 - 영구 데이터: `/home/scshin/projects/Home/shared/insights`
 - 비밀 설정: `/home/scshin/projects/Home/shared/production.env` (Git 제외)

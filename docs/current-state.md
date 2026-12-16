@@ -103,7 +103,8 @@
 - 담당자 및 고객 확인 메일에 한국어 원문+스페인어 번역 또는 스페인어 원문+한국어 번역을 동일하게 넣는다. 영어는 원문만 전송한다.
 - 본문 언어를 우선 판정하고 모호한 짧은 문구에 UI 언어를 보조로 사용한다. 고객 문의는 홈페이지 영구 번역 캐시에 저장하지 않는다.
 - 문의는 이미 실행 중인 로컬 `Qwen/Qwen3.6-35B-A3B-FP8`(8001)의 비추론 모드로 전체 원문을 한 번 번역한다. 500자 분할을 제거하고 업무 용어·금액·부정·날짜 보존 지침을 적용했다. 실패·빈 응답·잘린 응답은 메일 발송 전에 거부한다.
-- `20261216-contact-origin` 운영 릴리스 적용. 테스트 55개, lint·타입·운영 빌드, 양방향 합성 문의 6개 및 실제 모델+모의 메일 검증 완료. 두 도메인 홈·문의·새소식 HTTP 200/local 확인. 실제 메일은 보내지 않았다.
+- `20261216-contact-hangul` 운영 릴리스 적용. 테스트 58개, lint·타입·운영 빌드, 양방향 합성 문의 6개 및 실제 모델+모의 메일 검증 완료. 두 도메인 홈·문의·새소식 HTTP 200/local 확인. 실제 메일은 보내지 않았다.
+- 한국어 결과의 Han/Hiragana/Katakana 문자를 검사한다. 혼입 시 원문에서 1회 재번역하며 두 요청을 합쳐 45초로 제한한다. 재시도 후에도 혼입되면 발송 전 실패한다. 한글 표현 지침, 영문 제품명·숫자 보존, 재시도·미발송 회귀 검증과 유사 합성 문의 3회 반복 확인을 완료했다. 이 검사는 번역 의미 정확성 전체를 보장하지 않는다.
 - 문의 origin 검사에 apex/www 두 공식 HTTPS 주소를 명시하여 www 요청의 403 차단을 수정했다. 운영에서 두 주소의 빈 문의가 입력 검증(400)까지 도달하고 외부 origin은 403으로 차단되는 것을 확인했다. 실제 메일은 보내지 않았다.
 - 새소식 NLLB 및 공유 모델 서버 설정은 유지했다. 전체 모델 교체 결론·잔여 번역 오차·검증 범위는 [모델 검토](translation-model-review.md), 메일 흐름은 [문의 메일](contact-mail.md)을 따른다.
 
@@ -125,7 +126,7 @@
 ### 실행 서비스
 
 - 2026-12-16 `systemctl --user show escoretech-production.service` 확인 결과: `active/running`.
-- 실행 중 서비스의 `WorkingDirectory`: `/home/scshin/projects/Home/releases/20261216-contact-origin`.
+- 실행 중 서비스의 `WorkingDirectory`: `/home/scshin/projects/Home/releases/20261216-contact-hangul`.
 - 설치된 서비스 설정: `/home/scshin/.config/systemd/user/escoretech-production.service`.
 - 개발 소스와 운영 릴리스는 별도다. 소스 수정만으로 운영 반영을 주장하지 않는다.
 - 기존 운영 문서상 영구 데이터 경로는 `/home/scshin/projects/Home/shared/insights`이다. 이번 확인에서는 비밀 환경 파일과 운영 데이터 내용을 열지 않았으므로 실제 환경 변수 값은 재검증하지 않았다.
@@ -158,12 +159,12 @@
 
 ## 현재 배포 검증 및 복귀 경로
 
-- 릴리스: `20261216-contact-origin`. 확인 날짜: 2026-12-16 (America/Mexico_City), 소스 커밋 `7520b55`.
+- 릴리스: `20261216-contact-hangul`. 확인 날짜: 2026-12-16 (America/Mexico_City), 소스 커밋 `5b4c3b3`.
 - 문의 번역을 로컬 Qwen 전체 문맥 번역으로 변경했다. 영어 원문 전송, 공통 최대 본문 너비 1280px, Worker 문의 POST 90초/기타 15초 설정은 유지한다. Worker·DNS·라우트·공유 모델 서버는 변경하지 않았다.
-- 테스트 55개, lint·타입·운영 빌드 통과. 양방향 합성 문의 6개와 실제 모델+모의 메일을 확인했다. 운영 apex/www 홈·문의·새소식 6개 요청의 200/local 및 서비스 active를 확인했다.
+- 테스트 58개, lint·타입·운영 빌드 통과. 양방향 합성 문의 6개와 실제 모델+모의 메일을 확인했다. 운영 apex/www 홈·문의·새소식 6개 요청의 200/local 및 서비스 active를 확인했다.
 - 실제 메일 발송·받은편지함·동시 모델 부하는 미검증이다. 이전 발송 메일은 바뀌지 않는다. 앞선 릴리스에서 확인한 1280px 중앙 정렬은 이번 변경 범위 밖이며 실제 사용자 Edge 환경은 여전히 미확인이다.
-- 이전 릴리스: `/home/scshin/projects/Home/releases/20261216-contact-qwen`.
-- 복귀 unit: `/home/scshin/projects/Home/backups/deploy-contact-origin-20261216/escoretech-production.service`.
+- 이전 릴리스: `/home/scshin/projects/Home/releases/20261216-contact-origin`.
+- 복귀 unit: `/home/scshin/projects/Home/backups/deploy-contact-hangul-20261216/escoretech-production.service`.
 - 복귀 시 unit 복원·daemon-reload/restart 후 응답을 검증한다. 이번 변경의 복귀에는 Worker 수정이 필요 없다. 영구 데이터·인증은 덮어쓰지 않는다. Pages 정적 백업은 갱신하지 않았다.
 
 ### 바로가기 회사 아이콘 — 운영 반영 완료
