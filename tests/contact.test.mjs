@@ -118,3 +118,16 @@ test('rejects unavailable, empty, refused and truncated model completions', asyn
   ]) await assert.rejects(translateInquiry('test','es','ko',async()=>response));
   await assert.rejects(translateInquiry('test','es','ko',async()=>{throw new DOMException('Timed out','TimeoutError');}));
 });
+
+const { allowedInquiryOrigin } = require(process.env.CONTACT_TEST_BUILD + '/origin.js');
+test('allows both official domains through the proxy while rejecting untrusted origins', () => {
+  const request=(origin,site='same-origin',forwarded='www.escoretech.com.mx')=>new Request('http://localhost:3100/api/contact/',{headers:{origin,'sec-fetch-site':site,'x-forwarded-host':forwarded}});
+  for(const configured of ['https://escoretech.com.mx','https://www.escoretech.com.mx']) {
+    for(const origin of ['https://escoretech.com.mx','https://www.escoretech.com.mx']) assert.equal(allowedInquiryOrigin(request(origin),configured),true);
+    for(const origin of ['', 'null','http://www.escoretech.com.mx','https://evil.example','https://escoretech.com.mx.evil.example']) assert.equal(allowedInquiryOrigin(request(origin),configured),false);
+    assert.equal(allowedInquiryOrigin(request('https://www.escoretech.com.mx','cross-site'),configured),false);
+  }
+  assert.equal(allowedInquiryOrigin(request('https://evil.example','same-origin','evil.example'),'https://escoretech.com.mx'),false);
+  assert.equal(allowedInquiryOrigin(request('http://localhost:3100')),true);
+  assert.equal(allowedInquiryOrigin(request('https://www.escoretech.com.mx'),'https://preview.example'),false);
+});

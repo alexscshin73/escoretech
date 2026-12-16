@@ -1,5 +1,6 @@
 import { limitedBytes } from '@/lib/insights/http';
 import { InputError } from '@/lib/insights/validation';
+import { allowedInquiryOrigin } from '@/lib/contact/origin';
 import { parseInquiry, sendInquiry } from '@/lib/contact/send';
 
 export const runtime = 'nodejs';
@@ -9,9 +10,7 @@ const WINDOW = 10 * 60 * 1000;
 const reply = (status: number, error?: string) => Response.json(error ? { error } : { sent: true }, { status, headers: { 'Cache-Control': 'no-store' } });
 
 export async function POST(request: Request) {
-  const origins = new Set([new URL(request.url).origin]);
-  if (process.env.NEXT_PUBLIC_SITE_URL) origins.add(new URL(process.env.NEXT_PUBLIC_SITE_URL).origin);
-  if (!origins.has(request.headers.get('origin') || '') || request.headers.get('sec-fetch-site') === 'cross-site') return reply(403, 'forbidden');
+  if (!allowedInquiryOrigin(request, process.env.NEXT_PUBLIC_SITE_URL)) return reply(403, 'forbidden');
   if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415, 'invalid');
   let inquiry;
   try { inquiry = parseInquiry(JSON.parse(new TextDecoder().decode(await limitedBytes(request, 24000)))); }
